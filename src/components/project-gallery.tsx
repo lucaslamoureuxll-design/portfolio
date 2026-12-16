@@ -129,7 +129,7 @@ export function ProjectGallery({
             >
               <Image
                 src={image.src}
-                alt={image.caption ? `${title} — ${image.caption}` : `${title} — image ${i + 1}`}
+                alt={image.caption ? `${title}, ${image.caption}` : `${title}, image ${i + 1}`}
                 fill
                 priority={i === 0}
                 sizes={fullscreen ? "100vw" : portrait ? "440px" : "(min-width: 768px) 752px, 100vw"}

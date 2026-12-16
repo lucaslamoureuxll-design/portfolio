@@ -209,9 +209,7 @@ const CSS = `
 .mph-pill{position:relative;display:flex;align-items:stretch;font-size:1.72cqw;font-weight:800;line-height:1;}
 .mph-pill-a{position:relative;z-index:1;background:#fff;color:#111;border:.16cqw solid var(--mph-ink);border-radius:999px;padding:.72em 1.25em;}
 .mph-pill-b{display:inline-flex;align-items:center;gap:.5em;margin-left:-1.4em;padding:.72em 3.4em .72em 3.1em;background:var(--mph-accent);color:#111;border:.16cqw solid var(--mph-ink);border-radius:0 999px 999px 0;text-decoration:none;transition:background .25s,color .25s,padding .35s cubic-bezier(.3,1.4,.5,1);}
-.mph-pill-b em{font-style:normal;display:inline-block;width:0;overflow:hidden;opacity:0;transition:width .35s,opacity .25s;}
-.mph-pill-b:hover,.mph-pill-b:focus-visible{background:var(--mph-ink);color:var(--mph-paper);padding-right:2.4em;outline:none;}
-.mph-pill-b:hover em,.mph-pill-b:focus-visible em{width:1em;opacity:1;}
+.mph-pill-b:hover,.mph-pill-b:focus-visible{background:var(--mph-ink);color:var(--mph-paper);outline:none;}
 
 .mph-flower{position:absolute;left:38.6%;top:62.5%;width:7.2%;aspect-ratio:1;animation:mph-float 5s ease-in-out infinite;cursor:default;}
 .mph-flower svg{display:block;width:100%;height:100%;overflow:visible;transition:transform .5s cubic-bezier(.3,1.8,.5,1);}
@@ -283,7 +281,7 @@ type Layers = Partial<
 >
 
 const DEFAULT_SERVICES = ["Brand design", "Logo design", "Interface design", "IP character design"]
-const DEFAULT_GREETINGS = ["Hi there!", "Let's make something bold.", "Psst — I'm open to work.", "Okay, you can stop poking me :)"]
+const DEFAULT_GREETINGS = ["Hi there!", "Let's make something bold.", "Psst, I'm open to work.", "Okay, you can stop poking me :)"]
 
 export default function MascotPortfolioHero({
   height = "100svh",
@@ -489,7 +487,6 @@ export default function MascotPortfolioHero({
   const pillInner = (
     <>
       {seeking}
-      <em aria-hidden="true">→</em>
     </>
   )
 

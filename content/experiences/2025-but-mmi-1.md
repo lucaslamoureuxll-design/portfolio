@@ -1,6 +1,6 @@
 ---
 kind: education
-role: BUT MMI — 1ʳᵉ année
+role: BUT MMI, 1ʳᵉ année
 organization: Métiers du Multimédia et de l'Internet
 location: ""
 start: "2025"

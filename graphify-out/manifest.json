@@ -78,9 +78,9 @@
     "semantic_hash": ""
   },
   "src/app/page.tsx": {
-    "mtime": 1797455901.3231597,
-    "seen": 1797455974.1409671,
-    "ast_hash": "f98a3cd6de2c1d8afad5d9da4aa65a2b",
+    "mtime": 1797456474.1779506,
+    "seen": 1797456549.2774248,
+    "ast_hash": "85fa369e41d0327e3e25cc2aed957c57",
     "semantic_hash": ""
   },
   "src/app/parcours/page.tsx": {
@@ -96,9 +96,9 @@
     "semantic_hash": ""
   },
   "src/app/projets/[slug]/page.tsx": {
-    "mtime": 1797455914.2051213,
-    "seen": 1797455974.1409705,
-    "ast_hash": "2f2dade30d63c7f01c9e0b03d9df71ff",
+    "mtime": 1797456474.1792705,
+    "seen": 1797456549.2774284,
+    "ast_hash": "9422c66f10b24129217c47b8795242e8",
     "semantic_hash": ""
   },
   "src/app/projets/page.tsx": {
@@ -162,9 +162,9 @@
     "semantic_hash": ""
   },
   "src/components/header.tsx": {
-    "mtime": 1797452127.2730422,
-    "seen": 1797454966.9890518,
-    "ast_hash": "95803a18cbbe341d223efd6ca50ce775",
+    "mtime": 1797456474.1802075,
+    "seen": 1797456549.2774396,
+    "ast_hash": "5607fd3149745687fc4da6dd50aaadf0",
     "semantic_hash": ""
   },
   "src/components/icons.tsx": {
@@ -174,9 +174,9 @@
     "semantic_hash": ""
   },
   "src/components/json-ld.tsx": {
-    "mtime": 1797455914.18936,
-    "seen": 1797455974.1409843,
-    "ast_hash": "3c72fb182060ca8f8b605bac132eaa56",
+    "mtime": 1797456474.1817183,
+    "seen": 1797456549.2774417,
+    "ast_hash": "39edfd079d1f1c7aa5433804cfa299df",
     "semantic_hash": ""
   },
   "src/components/markdown.tsx": {
@@ -186,9 +186,9 @@
     "semantic_hash": ""
   },
   "src/components/project-carousel.tsx": {
-    "mtime": 1797447886.7661479,
-    "seen": 1797454966.9890554,
-    "ast_hash": "dd0d04ab6194ac8b0b0be941591f912b",
+    "mtime": 1797456474.1784348,
+    "seen": 1797456549.2774444,
+    "ast_hash": "03c1ae2ac2b3ee3fe5b0742e43477ab2",
     "semantic_hash": ""
   },
   "src/components/project-cover.tsx": {
@@ -198,9 +198,9 @@
     "semantic_hash": ""
   },
   "src/components/project-gallery.tsx": {
-    "mtime": 1797447886.7661479,
-    "seen": 1797454966.989057,
-    "ast_hash": "11e6f1765bb7d18a90d41d600deabe11",
+    "mtime": 1797456474.1815817,
+    "seen": 1797456549.2774467,
+    "ast_hash": "672a5f5a560fde98a909a2ffc7982a11",
     "semantic_hash": ""
   },
   "src/components/resume-card.tsx": {
@@ -246,15 +246,15 @@
     "semantic_hash": ""
   },
   "src/components/ui/mascot-portfolio-hero.tsx": {
-    "mtime": 1797455374.4949422,
-    "seen": 1797455405.049312,
-    "ast_hash": "678667d8cc5d0ee9b4e4f155fa0c1ba0",
+    "mtime": 1797456474.1771586,
+    "seen": 1797456549.277454,
+    "ast_hash": "6ae3e3ce042e08e3db1973024b00d869",
     "semantic_hash": ""
   },
   "src/components/ui/scroll-stacking-cards.tsx": {
-    "mtime": 1797451451.4431834,
-    "seen": 1797454966.989067,
-    "ast_hash": "7fa08376c1f929e1142112eeb8b94317",
+    "mtime": 1797456520.4925776,
+    "seen": 1797456549.277455,
+    "ast_hash": "6538b985b93710fc8f701ed3ca9659fc",
     "semantic_hash": ""
   },
   "src/components/ui/spotlight-card.tsx": {
@@ -270,9 +270,9 @@
     "semantic_hash": ""
   },
   "src/lib/format.ts": {
-    "mtime": 1797447886.7667902,
-    "seen": 1797454966.9890692,
-    "ast_hash": "64acb13fdb2b5befea1aec6092aa89d5",
+    "mtime": 1797456474.181381,
+    "seen": 1797456549.2774587,
+    "ast_hash": "31115539455de3c7c4bad65f4e1a02a0",
     "semantic_hash": ""
   },
   "src/lib/og-image.tsx": {
@@ -330,15 +330,15 @@
     "semantic_hash": ""
   },
   "content/experiences/2025-but-mmi-1.md": {
-    "mtime": 1797447886.7558973,
-    "seen": 1797454966.989078,
-    "ast_hash": "84c3e676f9130ea6437c2d76aed7089d",
+    "mtime": 1797456474.181159,
+    "seen": 1797456549.2774694,
+    "ast_hash": "a19efeb1ede5908e8a03933f5f4533f4",
     "semantic_hash": ""
   },
   "content/experiences/2026-but-mmi-2.md": {
-    "mtime": 1797447886.7558973,
-    "seen": 1797454966.989079,
-    "ast_hash": "59ddd117a1bdf0f1c4bb33408f925f94",
+    "mtime": 1797456474.1810544,
+    "seen": 1797456549.27747,
+    "ast_hash": "615d7574e6765b217577722e5aefbf2a",
     "semantic_hash": ""
   },
   "content/projects/affiches-prevention-routiere.mdx": {
@@ -354,9 +354,9 @@
     "semantic_hash": ""
   },
   "content/projects/couloir-beach-way.mdx": {
-    "mtime": 1797450654.8882139,
-    "seen": 1797454966.9890814,
-    "ast_hash": "b66cc0e9798faf77e37055b133971942",
+    "mtime": 1797456474.1812677,
+    "seen": 1797456549.277473,
+    "ast_hash": "d44840f6aefa9f1831af04f549224dc6",
     "semantic_hash": ""
   },
   "content/projects/site-boucherie.mdx": {
@@ -456,27 +456,27 @@
     "semantic_hash": ""
   },
   "public/icon-192.png": {
-    "mtime": 1797455883.081359,
-    "seen": 1797455974.1410248,
-    "ast_hash": "bee6a00e7abecd85f7d3cdd5f6ec9950",
+    "mtime": 1797456164.4413688,
+    "seen": 1797456549.277497,
+    "ast_hash": "3e808e5cb2196bda00ceb39c84d69da1",
     "semantic_hash": ""
   },
   "public/icon-512.png": {
-    "mtime": 1797455883.1813588,
-    "seen": 1797455974.141026,
-    "ast_hash": "318bd7671a74015791a533982f1f5bc3",
+    "mtime": 1797456164.669369,
+    "seen": 1797456549.2774987,
+    "ast_hash": "424ef1b0085d1b4b33302b68b9f34392",
     "semantic_hash": ""
   },
   "src/app/apple-icon.png": {
-    "mtime": 1797455883.041359,
-    "seen": 1797455974.1410387,
-    "ast_hash": "b2c84ab247621b10b5554b615de0e219",
+    "mtime": 1797456164.7373688,
+    "seen": 1797456549.2775106,
+    "ast_hash": "d5ad0d5ea8fc25ec9dc9a4ae530a4c53",
     "semantic_hash": ""
   },
   "src/app/icon.png": {
-    "mtime": 1797455883.0173588,
-    "seen": 1797455974.1410398,
-    "ast_hash": "318bd7671a74015791a533982f1f5bc3",
+    "mtime": 1797456164.397369,
+    "seen": 1797456549.2775118,
+    "ast_hash": "424ef1b0085d1b4b33302b68b9f34392",
     "semantic_hash": ""
   },
   "package-lock.json": {

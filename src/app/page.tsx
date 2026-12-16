@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRightIcon } from "@/components/icons";
 import { PersonJsonLd } from "@/components/json-ld";
 import { GlowPanel } from "@/components/glow-panel";
 import { ProjectCarousel } from "@/components/project-carousel";
@@ -48,7 +47,7 @@ export default async function HomePage() {
           word="Projet"
           verticalTag="Web"
           bracketed="S"
-          headingLabel={`${site.name} — ${site.role}, portfolio`}
+          headingLabel={`${site.name}, ${site.role}, portfolio`}
           seekingLabel="Stage*"
           seeking="Me contacter"
           notes={(site.availabilityPeriods ?? []).map((period, i) =>
@@ -102,7 +101,7 @@ export default async function HomePage() {
             href="/projets"
             className="glass glass-press inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-sm font-bold hover:bg-green hover:text-[#111]"
           >
-            Voir tous les projets <ArrowRightIcon className="size-4" />
+            Voir tous les projets
           </Link>
         </div>
         <ProjectCarousel projects={carouselProjects} />
@@ -119,7 +118,7 @@ export default async function HomePage() {
               href="/parcours"
               className="glass glass-press inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-sm font-bold hover:bg-green hover:text-[#111]"
             >
-              Tout le parcours <ArrowRightIcon className="size-4" />
+              Tout le parcours
             </Link>
           </div>
           <GlowPanel>

@@ -1,6 +1,6 @@
 ---
 kind: education
-role: BUT MMI — 2ᵉ année
+role: BUT MMI, 2ᵉ année
 organization: Parcours Développement Web
 location: ""
 start: "2026"

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { OPEN_PALETTE_EVENT } from "@/components/command-palette";
-import { ArrowRightIcon, CloseIcon, MenuIcon, SearchIcon } from "@/components/icons";
+import { CloseIcon, MenuIcon, SearchIcon } from "@/components/icons";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 const NAV = [
@@ -162,14 +162,6 @@ export function Header({ label, resume }: { label: string; resume?: string }) {
                       {item.label}
                     </span>
                   </span>
-                  <span
-                    aria-hidden="true"
-                    className={`grid size-11 shrink-0 place-items-center rounded-full border-[1.5px] border-ink ${
-                      isActive(item.href) ? "bg-green text-[#111]" : ""
-                    }`}
-                  >
-                    <ArrowRightIcon className="size-5 -rotate-45" />
-                  </span>
                 </Link>
               </li>
             ))}
@@ -179,12 +171,9 @@ export function Header({ label, resume }: { label: string; resume?: string }) {
               href={resume}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 flex items-center justify-between rounded-full border-[1.5px] border-ink bg-green py-3 pr-3 pl-6 font-extrabold text-[#111]"
+              className="mt-8 flex items-center justify-center rounded-full border-[1.5px] border-ink bg-green px-6 py-3.5 font-extrabold text-[#111]"
             >
               Voir mon CV
-              <span className="grid size-9 place-items-center rounded-full bg-[#111] text-[#ece7da]">
-                <ArrowRightIcon className="size-4 -rotate-45" />
-              </span>
             </a>
           )}
         </nav>

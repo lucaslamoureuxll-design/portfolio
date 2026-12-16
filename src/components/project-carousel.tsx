@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import type { Project } from "@/lib/content";
 import { formatMonth } from "@/lib/format";
-import { ArrowLeftIcon, ArrowRightIcon, ExternalLinkIcon } from "@/components/icons";
+import { ArrowLeftIcon, ArrowRightIcon } from "@/components/icons";
 import { ProjectCover } from "@/components/project-cover";
 import { TechBadge } from "@/components/tech-badge";
 
@@ -98,7 +98,7 @@ export function ProjectCarousel({ projects }: { projects: Project[] }) {
                     href={`/projets/${project.slug}`}
                     className="glass-press inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background shadow-lg shadow-black/15 hover:opacity-90"
                   >
-                    Voir le projet <ArrowRightIcon className="size-4" />
+                    Voir le projet
                   </Link>
                   {project.demo && (
                     <a
@@ -107,7 +107,7 @@ export function ProjectCarousel({ projects }: { projects: Project[] }) {
                       rel="noopener noreferrer"
                       className="glass glass-press inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium"
                     >
-                      Démo <ExternalLinkIcon className="size-4" />
+                      Démo
                     </a>
                   )}
                 </div>

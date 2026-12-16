@@ -14,7 +14,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef, type ReactNode } from "react";
 import { MotionConfig, motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export type DeckProject = {
@@ -167,16 +166,10 @@ function Visit({ p, ground }: { p: DeckProject; ground: string }) {
           </span>
         )}
       </span>
-      <span
-        className="grid size-11 shrink-0 place-items-center rounded-full border-[1.5px] border-[#111] text-[#111] transition-transform duration-200 ease-out group-hover:rotate-45 group-active:scale-90 sm:size-[52px]"
-        style={{ background: p.accent ?? "var(--green)" }}
-      >
-        <ArrowUpRight className="size-5 sm:size-6" strokeWidth={2.4} />
-      </span>
     </>
   );
   const className =
-    "group flex max-w-[78vw] items-center gap-4 rounded-tl-[20px] py-3 pr-1 pl-5 text-foreground outline-none sm:max-w-none sm:gap-5 sm:py-4 sm:pl-7";
+    "group flex max-w-[78vw] items-center gap-4 rounded-tl-[20px] py-3 pr-5 pl-5 text-foreground outline-none sm:max-w-none sm:gap-5 sm:py-4 sm:pr-7 sm:pl-7";
 
   return (
     <div className="absolute right-0 bottom-0 z-10">
