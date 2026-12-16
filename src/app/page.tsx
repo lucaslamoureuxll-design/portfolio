@@ -34,7 +34,6 @@ export default async function HomePage() {
           minHeight="520px"
           paper="var(--background)"
           ink="var(--foreground)"
-          shirt="var(--mascot-shirt)"
           accent="#5fb57a"
           index="BUT"
           discipline="MMI · Développement web"

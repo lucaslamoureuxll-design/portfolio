@@ -49,9 +49,14 @@ export type MascotPortfolioHeroProps = {
   greetings?: string[]
   characterLabel?: string
   skin?: string
-  beanie?: string
+  /** Main hair colour; `hairDark` / `hairLight` shade the strands and tips. */
+  hair?: string
+  hairDark?: string
+  hairLight?: string
+  /** Hoodie colour. */
   shirt?: string
-  tag?: string
+  /** T-shirt worn under the open hoodie. */
+  tee?: string
 
   /* ---- palette ---- */
   accent?: string
@@ -83,14 +88,17 @@ export function approach(cur: number, target: number, dt: number, rate: number) 
   return target + (cur - target) * Math.exp(-rate * dt)
 }
 
+const BUST =
+  "M28 676 C40 640 104 604 206 588 L394 588 C496 604 560 640 572 676 C580 702 566 720 540 720 L60 720 C34 720 20 702 28 676 Z"
+
 /** How far each layer moves for a gaze of (x, y). */
 export function pose(x: number, y: number, near: number) {
   return {
     body: { dx: x * 4, dy: 0 },
     head: { dx: x * 10, dy: y * 7, rot: x * 4 },
     ears: { dx: -x * 7, dy: -y * 3, lead: 1 + x * 0.16, trail: 1 - x * 0.16 },
-    beanie: { dx: x * 13, dy: y * 4 },
-    tag: { dx: x * 7, dy: 0 },
+    hair: { dx: x * 13, dy: y * 4 },
+    fringe: { dx: x * 18, dy: y * 7 },
     blush: { dx: x * 20, dy: y * 14 },
     face: { dx: x * 28, dy: y * (y < 0 ? 11 : 20) },
     nose: { dx: x * 10, dy: y * 7 },
@@ -232,14 +240,14 @@ const CSS = `
 .mph-char{position:absolute;left:55.5%;bottom:3.5%;width:40.5%;aspect-ratio:600/720;padding:0;margin:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:40% 40% 8% 8%;}
 .mph-char:focus-visible{outline:.2cqw dashed var(--mph-ink);outline-offset:.4cqw;}
 .mph-char svg{display:block;width:100%;height:100%;overflow:visible;}
-.mph-tagwig{transform-box:fill-box;transform-origin:50% 0;}
-.mph-happy .mph-tagwig{animation:mph-wiggle .9s cubic-bezier(.3,1.6,.5,1);}
+.mph-fringe{transform-box:fill-box;transform-origin:50% 0;}
+.mph-happy .mph-fringe{animation:mph-bounce .8s cubic-bezier(.3,1.6,.5,1);}
 .mph-bubble{position:absolute;left:-4%;top:6%;max-width:46%;background:#fff;color:#111;border:.16cqw solid var(--mph-ink);border-radius:1.4em 1.4em 1.4em .2em;padding:.8em 1.1em;font-size:1.3cqw;font-weight:800;line-height:1.2;text-align:left;box-shadow:.35cqw .35cqw 0 var(--mph-accent);transform-origin:0 100%;transform:scale(0) rotate(-8deg);opacity:0;transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .2s;pointer-events:none;}
 .mph-bubble[data-on="true"]{transform:scale(1) rotate(-4deg);opacity:1;}
 
 @keyframes mph-draw{from{stroke-dashoffset:1;}to{stroke-dashoffset:0;}}
 @keyframes mph-float{0%,100%{transform:translateY(0) rotate(8deg);}50%{transform:translateY(-6%) rotate(2deg);}}
-@keyframes mph-wiggle{0%{transform:rotate(0);}25%{transform:rotate(-14deg);}55%{transform:rotate(9deg);}80%{transform:rotate(-4deg);}100%{transform:rotate(0);}}
+@keyframes mph-bounce{0%{transform:translateY(0) scaleY(1);}30%{transform:translateY(-6%) scaleY(1.06);}60%{transform:translateY(3%) scaleY(.97);}100%{transform:translateY(0) scaleY(1);}}
 
 @container mph (orientation: portrait){
 .mph-stage{top:0;transform:translateX(-50%);width:min(100cqw,56.25cqh);height:100cqh;aspect-ratio:auto;}
@@ -269,7 +277,7 @@ const CSS = `
 
 type Layers = Partial<
   Record<
-    "body" | "head" | "earL" | "earR" | "beanie" | "tag" | "blush" | "face" | "nose" | "eyes" | "brows",
+    "body" | "head" | "earL" | "earR" | "hair" | "fringe" | "blush" | "face" | "nose" | "eyes" | "brows",
     SVGGElement | null
   >
 >
@@ -303,9 +311,11 @@ export default function MascotPortfolioHero({
   greetings = DEFAULT_GREETINGS,
   characterLabel = "Say hi to the character",
   skin = "#f7cfb0",
-  beanie = "#1d1d1f",
-  shirt = "#18181a",
-  tag = "#b98158",
+  hair = "#6e4326",
+  hairDark = "#3c2414",
+  hairLight = "#c4935a",
+  shirt = "#9c9ba0",
+  tee = "#f4f2ee",
   accent = "#5fb57a",
   paper = "#ebebea",
   ink = "#111111",
@@ -422,8 +432,8 @@ export default function MascotPortfolioHero({
       )
       L.earL?.setAttribute("transform", tr(p.ears.dx, p.ears.dy) + " translate(138 380) scale(" + p.ears.lead.toFixed(3) + " 1) translate(-138 -380)")
       L.earR?.setAttribute("transform", tr(p.ears.dx, p.ears.dy) + " translate(462 380) scale(" + p.ears.trail.toFixed(3) + " 1) translate(-462 -380)")
-      L.beanie?.setAttribute("transform", tr(p.beanie.dx, p.beanie.dy))
-      L.tag?.setAttribute("transform", tr(p.tag.dx, p.tag.dy))
+      L.hair?.setAttribute("transform", tr(p.hair.dx, p.hair.dy))
+      L.fringe?.setAttribute("transform", tr(p.fringe.dx, p.fringe.dy))
       L.blush?.setAttribute("transform", tr(p.blush.dx, p.blush.dy))
       L.face?.setAttribute("transform", tr(p.face.dx, p.face.dy))
       L.nose?.setAttribute("transform", tr(p.nose.dx, p.nose.dy))
@@ -668,29 +678,44 @@ export default function MascotPortfolioHero({
               </linearGradient>
               <filter id={id("fuzz")} x="-5%" y="-5%" width="110%" height="110%">
                 <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n" />
-                <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G" />
+                <feDisplacementMap in="SourceGraphic" in2="n" scale="2.5" xChannelSelector="R" yChannelSelector="G" />
               </filter>
               <clipPath id={id("mouth")}>
                 <path d="M218 440 Q300 458 382 440 Q376 524 300 530 Q224 524 218 440 Z" />
               </clipPath>
-              <clipPath id={id("cuff")}>
-                <path d="M114 262 Q300 222 486 262 L490 322 Q300 286 110 322 Z" />
+              <clipPath id={id("bust")}>
+                <path d={BUST} />
               </clipPath>
             </defs>
 
             <ellipse cx="300" cy="736" rx="240" ry="14" fill="#000" opacity="0.1" />
 
             <g ref={set("body")}>
-              <path d="M28 676 C40 640 104 604 206 588 L394 588 C496 604 560 640 572 676 C580 702 566 720 540 720 L60 720 C34 720 20 702 28 676 Z" style={{ fill: shirt }} />
-              <path d="M28 676 C40 640 104 604 206 588 L394 588 C496 604 560 640 572 676 C580 702 566 720 540 720 L60 720 C34 720 20 702 28 676 Z" fill={u("cloth")} />
+              <path d={BUST} style={{ fill: shirt }} />
+              <path d={BUST} fill={u("cloth")} />
+              <g clipPath={u("bust")}>
+                {/* white tee under the open hoodie */}
+                <path d="M232 590 Q300 640 368 590 L392 604 L346 720 L254 720 L208 604 Z" fill={tee} />
+                <path d="M232 590 Q300 640 368 590 L392 604 L346 720 L254 720 L208 604 Z" fill={u("cloth")} opacity="0.5" />
+                {/* hoodie fronts, zipper and seams */}
+                <path d="M120 720 C140 660 178 618 214 600 L262 720 Z M480 720 C460 660 422 618 386 600 L338 720 Z" style={{ fill: shirt }} />
+                <path d="M214 600 L262 720 M386 600 L338 720" fill="none" stroke="#000" strokeOpacity="0.3" strokeWidth="4" />
+                <path d="M219 612 L262 718 M381 612 L338 718" fill="none" stroke="#55545a" strokeWidth="4" strokeDasharray="3 4" />
+                <path d="M130 700 Q150 660 176 640 M470 700 Q450 660 424 640" fill="none" stroke="#000" strokeOpacity="0.15" strokeWidth="4" strokeLinecap="round" />
+              </g>
+              {/* neck and tee collar */}
               <path d="M246 500 L354 500 L360 600 Q300 624 240 600 Z" fill={skin} />
               <path d="M246 500 L354 500 L360 600 Q300 624 240 600 Z" fill={u("neck")} />
-              <path d="M236 566 Q262 604 300 628 L250 668 Q214 628 194 594 Z" style={{ fill: shirt }} />
-              <path d="M364 566 Q338 604 300 628 L350 668 Q386 628 406 594 Z" style={{ fill: shirt }} />
-              <path d="M236 566 Q262 604 300 628 L250 668 Q214 628 194 594 Z M364 566 Q338 604 300 628 L350 668 Q386 628 406 594 Z" fill="#fff" opacity="0.07" stroke="#000" strokeOpacity="0.4" strokeWidth="2" />
-              <rect x="288" y="628" width="24" height="90" fill="#fff" opacity="0.05" stroke="#000" strokeOpacity="0.35" strokeWidth="2" />
-              <circle cx="300" cy="656" r="6" fill="#2a2a2c" stroke="#000" strokeOpacity="0.5" />
-              <circle cx="300" cy="698" r="6" fill="#2a2a2c" stroke="#000" strokeOpacity="0.5" />
+              <path d="M232 590 Q300 640 368 590" fill="none" stroke="#d8d3c9" strokeWidth="9" strokeLinecap="round" />
+              {/* hood bunched around the neck */}
+              <path d="M168 622 C168 574 204 548 246 556 L240 596 C214 596 190 606 168 622 Z" style={{ fill: shirt }} />
+              <path d="M432 622 C432 574 396 548 354 556 L360 596 C386 596 410 606 432 622 Z" style={{ fill: shirt }} />
+              <path d="M168 622 C168 574 204 548 246 556 L240 596 C214 596 190 606 168 622 Z M432 622 C432 574 396 548 354 556 L360 596 C386 596 410 606 432 622 Z" fill="#000" opacity="0.12" stroke="#000" strokeOpacity="0.3" strokeWidth="2.5" />
+              <path d="M184 600 C196 578 216 566 238 566 M416 600 C404 578 384 566 362 566" fill="none" stroke="#fff" strokeOpacity="0.25" strokeWidth="4" strokeLinecap="round" />
+              {/* drawstrings */}
+              <path d="M238 604 Q232 640 236 676 M362 604 Q368 640 364 676" fill="none" stroke="#ecebe7" strokeWidth="6" strokeLinecap="round" />
+              <rect x="231" y="672" width="10" height="18" rx="3" fill="#6d6c72" />
+              <rect x="359" y="672" width="10" height="18" rx="3" fill="#6d6c72" />
             </g>
 
             <g ref={set("head")}>
@@ -740,7 +765,9 @@ export default function MascotPortfolioHero({
                   )}
                 </g>
 
-                <path d="M420 382 L423.5 391 L433 391.5 L425.6 397.5 L428.2 406.8 L420 401.5 L411.8 406.8 L414.4 397.5 L407 391.5 L416.5 391 Z" fill="#2a1a14" />
+                <circle cx="206" cy="418" r="4.5" fill="#6b3f2a" opacity="0.85" />
+                <circle cx="404" cy="466" r="3.5" fill="#6b3f2a" opacity="0.8" />
+                <circle cx="352" cy="540" r="3" fill="#6b3f2a" opacity="0.7" />
 
                 <g transform={happy ? "translate(300 440) scale(1.06 1.12) translate(-300 -440)" : undefined}>
                   <path d="M218 440 Q300 458 382 440 Q376 524 300 530 Q224 524 218 440 Z" fill="#3d0f0f" />
@@ -762,28 +789,24 @@ export default function MascotPortfolioHero({
                 </g>
               </g>
 
-              <g ref={set("beanie")}>
-                <g transform="translate(0 -22)">
-                  <g filter={u("fuzz")}>
-                    <path d="M126 300 C112 168 196 88 300 88 C404 88 488 168 474 300 Z" fill={beanie} />
-                    <path d="M126 300 C112 168 196 88 300 88 C404 88 488 168 474 300 Z" fill={u("knit")} />
-                    <path d="M114 262 Q300 222 486 262 L490 322 Q300 286 110 322 Z" fill={beanie} />
-                    <g clipPath={u("cuff")} stroke="#fff" strokeOpacity="0.08" strokeWidth="5">
-                      {Array.from({ length: 34 }, (_, i) => (
-                        <line key={i} x1={112 + i * 11.4} y1="220" x2={112 + i * 11.4} y2="330" />
-                      ))}
-                    </g>
-                    <path d="M114 262 Q300 222 486 262 L490 322 Q300 286 110 322 Z" fill="#000" opacity="0.18" />
-                    <path d="M112 292 Q300 254 488 292" fill="none" stroke="#000" strokeOpacity="0.25" strokeWidth="3" />
-                  </g>
-                  <g ref={set("tag")}>
-                    <g className="mph-tagwig">
-                      <g transform="rotate(-7 190 272)">
-                        <rect x="172" y="238" width="36" height="64" rx="5" fill={tag} />
-                        <rect x="172" y="238" width="36" height="64" rx="5" fill={u("cloth")} />
-                        <rect x="177" y="243" width="26" height="54" rx="3" fill="none" stroke="#fff" strokeOpacity="0.5" strokeWidth="1.6" strokeDasharray="3 3" />
-                      </g>
-                    </g>
+              <g ref={set("hair")}>
+                <g filter={u("fuzz")}>
+                  {/* messy spikes on top */}
+                  <path d="M160 180 Q136 130 140 100 Q172 116 194 134 Q188 90 206 62 Q228 92 248 112 Q256 70 284 46 Q294 80 304 104 Q326 66 358 52 Q358 86 362 110 Q390 82 424 74 Q416 106 408 130 Q438 120 466 122 Q452 154 444 180 Z" fill={hair} />
+                  <path d="M206 62 Q214 90 226 104 Q220 84 206 62 Z M284 46 Q284 76 292 92 Q292 66 284 46 Z M358 52 Q350 78 352 96 Q356 72 358 52 Z M424 74 Q404 92 396 108 Q412 88 424 74 Z M140 100 Q156 112 170 120 Q154 106 140 100 Z M466 122 Q446 130 434 140 Q452 132 466 122 Z" fill="none" stroke={hairLight} strokeOpacity="0.9" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+                  {/* main mass, shorter on the sides */}
+                  <path d="M122 336 C106 236 146 136 222 106 C268 88 336 88 382 106 C456 136 496 236 478 336 C470 304 460 282 446 262 C400 212 200 212 154 262 C140 282 130 304 122 336 Z" fill={hair} />
+                  <path d="M122 336 C106 236 146 136 222 106 C268 88 336 88 382 106 C456 136 496 236 478 336 C470 304 460 282 446 262 C400 212 200 212 154 262 C140 282 130 304 122 336 Z" fill={u("knit")} />
+                  <path d="M150 232 Q156 284 132 322 M450 232 Q444 284 468 322 M188 150 Q204 132 236 122 M330 118 Q372 124 404 148" fill="none" stroke={hairDark} strokeOpacity="0.4" strokeWidth="6" strokeLinecap="round" />
+                  <path d="M246 128 Q272 116 300 118 M168 200 Q178 176 196 162" fill="none" stroke={hairLight} strokeOpacity="0.5" strokeWidth="6" strokeLinecap="round" />
+                </g>
+                <g ref={set("fringe")}>
+                  <g className="mph-fringe" filter={u("fuzz")}>
+                    {/* fringe falling forward over the forehead */}
+                    <path d="M150 256 C170 192 240 164 300 164 C362 164 432 192 452 256 Q446 262 430 270 Q422 252 412 238 Q404 258 388 266 Q382 244 372 228 Q364 252 346 262 Q342 240 334 224 Q322 250 302 258 Q300 236 294 220 Q282 248 262 256 Q262 234 256 222 Q244 246 224 254 Q226 232 220 222 Q208 246 188 252 Q192 236 188 228 Q176 246 158 250 Z" fill={hair} />
+                    <path d="M150 256 C170 192 240 164 300 164 C362 164 432 192 452 256 Q446 262 430 270 Q422 252 412 238 Q404 258 388 266 Q382 244 372 228 Q364 252 346 262 Q342 240 334 224 Q322 250 302 258 Q300 236 294 220 Q282 248 262 256 Q262 234 256 222 Q244 246 224 254 Q226 232 220 222 Q208 246 188 252 Q192 236 188 228 Q176 246 158 250 Z" fill={u("knit")} opacity="0.7" />
+                    <path d="M236 196 Q232 230 222 250 M290 186 Q290 224 280 250 M346 188 Q346 226 336 254 M402 204 Q406 236 404 258" fill="none" stroke={hairDark} strokeOpacity="0.4" strokeWidth="5" strokeLinecap="round" />
+                    <path d="M226 238 Q222 246 220 250 M300 238 Q298 248 296 254 M372 240 Q368 250 364 256 M426 252 Q428 260 428 266" fill="none" stroke={hairLight} strokeOpacity="0.85" strokeWidth="6" strokeLinecap="round" />
                   </g>
                 </g>
               </g>
