@@ -1,7 +1,7 @@
 # Graph Report - portfolio  (2026-12-16)
 
 ## Corpus Check
-- 63 files · ~20,126 words
+- 63 files · ~20,125 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 2, .example 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7d5e9311`
+- Built from commit: `2c8eec35`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -41,24 +41,24 @@
 2. `getProjects()` - 19 edges
 3. `react` - 16 edges
 4. `compilerOptions` - 16 edges
-5. `collections` - 15 edges
-6. `fields` - 15 edges
-7. `getSiteSettings()` - 15 edges
-8. `HomePage()` - 12 edges
-9. `ProjectPage()` - 12 edges
-10. `MascotPortfolioHero()` - 12 edges
+5. `getSiteSettings()` - 15 edges
+6. `collections` - 15 edges
+7. `fields` - 15 edges
+8. `MascotPortfolioHero()` - 12 edges
+9. `HomePage()` - 12 edges
+10. `ProjectPage()` - 12 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `ContactPage()` --calls--> `GlowPanel()`  [EXTRACTED]
-  src/app/contact/page.tsx → src/components/glow-panel.tsx
-- `ContactPage()` --calls--> `PageHeading()`  [EXTRACTED]
-  src/app/contact/page.tsx → src/components/section-heading.tsx
-- `ContactPage()` --calls--> `getSiteSettings()`  [EXTRACTED]
-  src/app/contact/page.tsx → src/lib/content.ts
-- `generateMetadata()` --calls--> `getSiteSettings()`  [EXTRACTED]
-  src/app/layout.tsx → src/lib/content.ts
+- `HomePage()` --calls--> `MascotPortfolioHero()`  [EXTRACTED]
+  src/app/page.tsx → src/components/ui/mascot-portfolio-hero.tsx
 - `RootLayout()` --calls--> `Footer()`  [EXTRACTED]
   src/app/layout.tsx → src/components/footer.tsx
+- `RootLayout()` --calls--> `getProjects()`  [EXTRACTED]
+  src/app/layout.tsx → src/lib/content.ts
+- `RootLayout()` --calls--> `getSiteSettings()`  [EXTRACTED]
+  src/app/layout.tsx → src/lib/content.ts
+- `Header()` --calls--> `ArrowRightIcon()`  [EXTRACTED]
+  src/components/header.tsx → src/components/icons.tsx
 
 ## Import Cycles
 - None detected.
