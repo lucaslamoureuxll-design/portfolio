@@ -10,11 +10,11 @@ import MascotPortfolioHero from "@/components/ui/mascot-portfolio-hero";
 import { Timeline } from "@/components/timeline";
 import { getExperiences, getProjects, getSiteSettings } from "@/lib/content";
 
-// Onglet du navigateur : « Accueil · Lucas Lamoureux ».
-// Titre complet : le modèle « %s · Nom » du layout ne s'applique pas à la page de même niveau.
+// Onglet du navigateur : « Portfolio - Lucas Lamoureux ».
+// Titre complet : le modèle du layout ne s'applique pas à la page de même niveau.
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSiteSettings();
-  return { title: { absolute: `Accueil · ${site.name}` } };
+  return { title: { absolute: site.seo.title }, alternates: { canonical: "/" } };
 }
 
 export default async function HomePage() {

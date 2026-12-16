@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { ContactForm } from "@/components/contact-form";
 import { Availability } from "@/components/availability";
 import { CopyEmailButton } from "@/components/copy-email-button";
@@ -7,11 +8,13 @@ import { PageHeading } from "@/components/section-heading";
 import { SocialLinks } from "@/components/social-links";
 import { getSiteSettings } from "@/lib/content";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact",
   description: "Contacter Lucas Lamoureux, étudiant en BUT MMI : stage, projet ou simple question.",
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+  siteName: "Portfolio de Lucas Lamoureux",
+  image: "/opengraph-image",
+});
 
 export default async function ContactPage() {
   const site = await getSiteSettings();

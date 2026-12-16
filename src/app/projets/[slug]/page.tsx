@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeftIcon, ArrowRightIcon, ExternalLinkIcon, GitHubIcon } from "@/components/icons";
+import { ProjectJsonLd } from "@/components/json-ld";
 import { Markdown } from "@/components/markdown";
 import { ProjectGallery } from "@/components/project-gallery";
 import { ProjectCover } from "@/components/project-cover";
 import { TechBadge } from "@/components/tech-badge";
 import { getProject, getProjects } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 import { formatMonth, readingTime } from "@/lib/format";
 
 export async function generateStaticParams() {
@@ -18,12 +20,12 @@ export async function generateMetadata({ params }: PageProps<"/projets/[slug]">)
   const { slug } = await params;
   const project = await getProject(slug);
   if (!project) return {};
-  return {
-    title: project.title,
+  return pageMetadata({
+    title: project.title.split(" : ")[0],
     description: project.summary,
-    alternates: { canonical: `/projets/${project.slug}` },
-    openGraph: { title: project.title, description: project.summary, url: `/projets/${project.slug}` },
-  };
+    path: `/projets/${project.slug}`,
+    siteName: "Portfolio de Lucas Lamoureux",
+  });
 }
 
 export default async function ProjectPage({ params }: PageProps<"/projets/[slug]">) {
@@ -38,6 +40,7 @@ export default async function ProjectPage({ params }: PageProps<"/projets/[slug]
 
   return (
     <article className="mx-auto max-w-3xl">
+      <ProjectJsonLd project={project} authorName="Lucas Lamoureux" />
       <div aria-hidden="true" className="reading-progress fixed inset-x-0 top-0 z-50 h-0.5 bg-accent" />
 
       <Link

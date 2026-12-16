@@ -60,3 +60,48 @@ export function PersonJsonLd({ site }: { site: SiteSettings }) {
     />
   );
 }
+
+/** Données structurées d'une fiche projet : œuvre (CreativeWork) + fil d'Ariane. */
+export function ProjectJsonLd({
+  project,
+  authorName,
+}: {
+  project: { slug: string; title: string; summary: string; date: string; technologies: string[]; cover?: string; demo?: string };
+  authorName: string;
+}) {
+  const url = getSiteUrl();
+  const page = `${url}/projets/${project.slug}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "@id": `${page}#work`,
+        name: project.title,
+        description: project.summary,
+        url: page,
+        dateCreated: project.date,
+        inLanguage: "fr-FR",
+        keywords: project.technologies.join(", "),
+        image: project.cover ? new URL(project.cover, url).toString() : undefined,
+        sameAs: project.demo || undefined,
+        author: { "@type": "Person", "@id": `${url}/#person`, name: authorName },
+        isPartOf: { "@id": `${url}/#website` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Accueil", item: url },
+          { "@type": "ListItem", position: 2, name: "Projets", item: `${url}/projets` },
+          { "@type": "ListItem", position: 3, name: project.title.split(" : ")[0], item: page },
+        ],
+      },
+    ],
+  };
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+    />
+  );
+}
