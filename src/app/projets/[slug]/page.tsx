@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeftIcon, ArrowRightIcon, ExternalLinkIcon, GitHubIcon } from "@/components/icons";
+import { GitHubIcon } from "@/components/icons";
 import { ProjectJsonLd } from "@/components/json-ld";
 import { Markdown } from "@/components/markdown";
 import { ProjectGallery } from "@/components/project-gallery";
@@ -47,7 +47,7 @@ export default async function ProjectPage({ params }: PageProps<"/projets/[slug]
         href="/projets"
         className="glass glass-press mb-10 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm text-muted hover:text-foreground"
       >
-        <ArrowLeftIcon className="size-4" /> Tous les projets
+        Tous les projets
       </Link>
 
       <header>
@@ -75,7 +75,7 @@ export default async function ProjectPage({ params }: PageProps<"/projets/[slug]
                 rel="noopener noreferrer"
                 className="glass-press inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background shadow-lg shadow-black/15 hover:opacity-90"
               >
-                Voir le site <ExternalLinkIcon className="size-4" />
+                Voir le site
               </a>
             )}
             {project.github && (
@@ -115,7 +115,7 @@ export default async function ProjectPage({ params }: PageProps<"/projets/[slug]
           {previous ? (
             <Link href={`/projets/${previous.slug}`} className="glass glass-press group rounded-3xl p-5">
               <span className="flex items-center gap-1.5 text-xs text-muted">
-                <ArrowLeftIcon className="size-3.5 transition group-hover:-translate-x-0.5" /> Projet précédent
+                Projet précédent
               </span>
               <span className="mt-1 block font-medium">{previous.title}</span>
             </Link>
@@ -125,7 +125,7 @@ export default async function ProjectPage({ params }: PageProps<"/projets/[slug]
           {next && (
             <Link href={`/projets/${next.slug}`} className="glass glass-press group rounded-3xl p-5 text-right">
               <span className="flex items-center justify-end gap-1.5 text-xs text-muted">
-                Projet suivant <ArrowRightIcon className="size-3.5 transition group-hover:translate-x-0.5" />
+                Projet suivant
               </span>
               <span className="mt-1 block font-medium">{next.title}</span>
             </Link>

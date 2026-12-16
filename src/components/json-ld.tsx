@@ -35,7 +35,7 @@ export function PersonJsonLd({ site }: { site: SiteSettings }) {
         "@id": `${url}/#website`,
         url,
         name: `Portfolio de ${site.name}`,
-        alternateName: [`${site.name} — Portfolio`, `Portfolio ${person.alternateName ?? site.name}`],
+        alternateName: [`${site.name} - Portfolio`, `Portfolio ${person.alternateName ?? site.name}`],
         inLanguage: "fr-FR",
         publisher: { "@id": `${url}/#person` },
       },

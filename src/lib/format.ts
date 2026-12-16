@@ -17,7 +17,7 @@ export function formatMonth(value?: string): string {
 /** Période affichée dans la timeline : "2025", "2025 — 2026" ou "sept. 2024 — aujourd'hui". */
 export function formatPeriod(start: string, end?: string): string {
   if (end && end === start) return formatMonth(start);
-  return `${formatMonth(start)} — ${end ? formatMonth(end) : "aujourd'hui"}`;
+  return `${formatMonth(start)} - ${end ? formatMonth(end) : "aujourd'hui"}`;
 }
 
 /** Temps de lecture estimé (≈ 200 mots/minute). */
