@@ -50,8 +50,42 @@ export function Header({ label, resume }: { label: string; resume?: string }) {
     };
   }, [open]);
 
+  // Le menu se cache quand on défile vers le bas et revient quand on remonte,
+  // quand la souris approche du haut de l'écran ou quand on y navigue au clavier.
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const y = window.scrollY;
+        if (y < 80) setHidden(false);
+        else if (y > lastY + 6) setHidden(true);
+        else if (y < lastY - 6) setHidden(false);
+        lastY = y;
+      });
+    };
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType === "mouse" && e.clientY < 90) setHidden(false);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("pointermove", onMove);
+    };
+  }, []);
+  const isHidden = hidden && !open;
+
   return (
-    <header className="sticky top-0 z-40 px-3 pt-2.5 sm:px-6 sm:pt-3">
+    <header
+      onFocusCapture={() => setHidden(false)}
+      className={`sticky top-0 z-40 px-3 pt-2.5 transition-transform duration-300 ease-out sm:px-6 sm:pt-3 ${
+        isHidden ? "-translate-y-[130%]" : ""
+      }`}
+    >
       <div className="mx-auto flex h-11 max-w-5xl items-center justify-between gap-3 rounded-full border-[1.5px] border-ink bg-surface/95 pr-1.5 pl-3 shadow-[2px_2px_0_var(--ink-border)]">
         <Link
           href="/"
