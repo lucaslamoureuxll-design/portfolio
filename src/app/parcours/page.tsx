@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { GlowPanel } from "@/components/glow-panel";
 import { ResumeCard } from "@/components/resume-card";
 import { PageHeading } from "@/components/section-heading";
 import { Timeline } from "@/components/timeline";
 import { getExperiences, getSiteSettings } from "@/lib/content";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Parcours",
   description: "Parcours et formation de Lucas Lamoureux : BUT MMI, baccalauréat technologique, brevet.",
-  alternates: { canonical: "/parcours" },
-};
+  path: "/parcours",
+  siteName: "Portfolio de Lucas Lamoureux",
+  image: "/opengraph-image",
+});
 
 export default async function ExperiencePage() {
   const [site, experiences] = await Promise.all([getSiteSettings(), getExperiences()]);

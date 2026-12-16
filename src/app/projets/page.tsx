@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageHeading } from "@/components/section-heading";
 import { ProjectDeck, type DeckProject } from "@/components/ui/scroll-stacking-cards";
 import { getProjects } from "@/lib/content";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Projets",
   description: "Sélection de projets personnels et professionnels de Lucas Lamoureux, étudiant en BUT MMI.",
-  alternates: { canonical: "/projets" },
-};
+  path: "/projets",
+  siteName: "Portfolio de Lucas Lamoureux",
+  image: "/opengraph-image",
+});
 
 /** Une image plus haute que large (affiche) est montrée en entier plutôt que recadrée. */
 function isPortrait(ratio: string) {

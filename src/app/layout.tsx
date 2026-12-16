@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Archivo_Black, Geist, Geist_Mono } from "next/font/google";
 import { CommandPalette } from "@/components/command-palette";
 import { Footer } from "@/components/footer";
@@ -6,6 +6,7 @@ import { GlassPointer } from "@/components/glass-pointer";
 import { Header } from "@/components/header";
 import { ThemeProvider } from "@/components/theme-provider";
 import { getProjects, getSiteSettings } from "@/lib/content";
+import { TITLE_PREFIX } from "@/lib/seo";
 import { getSiteUrl, isProduction } from "@/lib/site-url";
 import "./globals.css";
 
@@ -25,11 +26,19 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#121412" },
+    { media: "(prefers-color-scheme: light)", color: "#121412" },
+  ],
+  colorScheme: "dark light",
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSiteSettings();
   return {
     metadataBase: new URL(getSiteUrl()),
-    title: { default: site.seo.title, template: `%s · ${site.name}` },
+    title: { default: site.seo.title, template: `${TITLE_PREFIX}%s` },
     description: site.seo.description,
     keywords: site.seo.keywords,
     applicationName: `Portfolio de ${site.name}`,
@@ -44,6 +53,7 @@ export async function generateMetadata(): Promise<Metadata> {
     })(),
     openGraph: {
       type: "profile",
+      username: site.name,
       locale: "fr_FR",
       url: "/",
       siteName: `Portfolio de ${site.name}`,
