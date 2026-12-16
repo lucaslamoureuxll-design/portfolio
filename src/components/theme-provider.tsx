@@ -7,9 +7,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   return (
     <NextThemesProvider
       attribute="class"
-      defaultTheme="light"
+      defaultTheme="dark"
       storageKey="portfolio-theme"
-      enableSystem
       disableTransitionOnChange
     >
       {children}

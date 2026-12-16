@@ -240,9 +240,9 @@
     "semantic_hash": ""
   },
   "src/components/theme-provider.tsx": {
-    "mtime": 1797447886.7661479,
-    "seen": 1797454966.9890609,
-    "ast_hash": "ee766b9c4c8d61f1b445b4a4663b07b8",
+    "mtime": 1797455374.4922736,
+    "seen": 1797455405.049309,
+    "ast_hash": "cadb8adeb5f9f1d3bc38346aee516f2b",
     "semantic_hash": ""
   },
   "src/components/theme-toggle.tsx": {
@@ -258,9 +258,9 @@
     "semantic_hash": ""
   },
   "src/components/ui/mascot-portfolio-hero.tsx": {
-    "mtime": 1797454913.3573225,
-    "seen": 1797454966.9890661,
-    "ast_hash": "acb9c73f03aebd5b3ca2da2ea020062a",
+    "mtime": 1797455374.4949422,
+    "seen": 1797455405.049312,
+    "ast_hash": "678667d8cc5d0ee9b4e4f155fa0c1ba0",
     "semantic_hash": ""
   },
   "src/components/ui/scroll-stacking-cards.tsx": {

@@ -652,7 +652,7 @@ export default function MascotPortfolioHero({
                 <stop offset="1" stopColor="#fff" stopOpacity="0" />
               </radialGradient>
               <radialGradient id={id("blush")}>
-                <stop offset="0" stopColor="#ff6f6f" stopOpacity="0.55" />
+                <stop offset="0" stopColor="#ff6f6f" stopOpacity="0.3" />
                 <stop offset="1" stopColor="#ff6f6f" stopOpacity="0" />
               </radialGradient>
               <radialGradient id={id("knit")} cx="38%" cy="22%" r="80%">
@@ -737,8 +737,8 @@ export default function MascotPortfolioHero({
               <path d="M300 150 C402 150 470 226 470 348 C470 472 396 562 300 562 C204 562 130 472 130 348 C130 226 198 150 300 150 Z" fill={u("hi")} />
 
               <g ref={set("blush")}>
-                <ellipse cx="190" cy="430" rx={happy ? 50 : 44} ry={happy ? 34 : 30} fill={u("blush")} />
-                <ellipse cx="410" cy="430" rx={happy ? 50 : 44} ry={happy ? 34 : 30} fill={u("blush")} />
+                <ellipse cx="190" cy="430" rx={happy ? 42 : 38} ry={happy ? 28 : 25} fill={u("blush")} />
+                <ellipse cx="410" cy="430" rx={happy ? 42 : 38} ry={happy ? 28 : 25} fill={u("blush")} />
               </g>
 
               <g ref={set("face")}>
