@@ -40,6 +40,8 @@ export type MascotPortfolioHeroProps = {
   seeking?: string
   href?: string
   services?: string[]
+  /** Short lines listed under the pill (e.g. availability dates). */
+  notes?: string[]
 
   /* ---- the character ---- */
   greetings?: string[]
@@ -172,8 +174,9 @@ const FLOWER = flowerPath()
 /* ----------------------------------------------------------------- styles */
 
 const CSS = `
-.mph-root{position:relative;width:100%;overflow:hidden;isolation:isolate;background:var(--mph-paper);color:var(--mph-ink);container:mph / size;font-family:var(--mph-sans);-webkit-font-smoothing:antialiased;}
-.mph-room{position:absolute;inset:0;width:100%;height:100%;display:block;color:var(--mph-ink);pointer-events:none;}
+.mph-root{position:relative;width:100%;overflow:hidden;isolation:isolate;background:transparent;color:var(--mph-ink);container:mph / size;font-family:var(--mph-sans);-webkit-font-smoothing:antialiased;}
+.mph-root::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--mph-paper);-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent);mask-image:linear-gradient(to bottom,#000 72%,transparent);pointer-events:none;}
+.mph-room{position:absolute;inset:0;width:100%;height:100%;display:block;color:var(--mph-ink);pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 98%);mask-image:linear-gradient(to bottom,#000 70%,transparent 98%);}
 .mph-room line,.mph-room path{vector-effect:non-scaling-stroke;}
 .mph-stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100cqw,177.78cqh);aspect-ratio:16/9;container:mphs / inline-size;}
 
@@ -191,7 +194,7 @@ const CSS = `
 .mph-ch:hover{transform:translateY(-.08em) rotate(-4deg);color:var(--mph-accent);}
 .mph-arrow{display:inline-block;width:.6em;height:.6em;margin:0 .06em 0 .1em;vertical-align:-.02em;}
 .mph-arrow path{stroke:currentColor;stroke-width:15;fill:none;stroke-linecap:square;}
-.mph-badge{position:absolute;top:-.02em;left:calc(100% + .55em);font-family:var(--mph-sans);font-size:.2em;font-weight:800;letter-spacing:0;line-height:1;text-transform:none;white-space:nowrap;color:var(--mph-ink);text-decoration:none;border:.13cqw solid var(--mph-ink);border-radius:50%;padding:.75em 1.15em;transform:rotate(-9deg);transition:background .25s,transform .4s cubic-bezier(.3,1.6,.5,1);cursor:default;}
+.mph-badge{position:absolute;top:-.02em;left:calc(100% + .55em);font-family:var(--mph-sans);font-size:.17em;font-weight:800;letter-spacing:0;line-height:1;text-transform:none;white-space:nowrap;color:var(--mph-ink);text-decoration:none;border:.13cqw solid var(--mph-ink);border-radius:50%;padding:.75em 1.15em;transform:rotate(-9deg);transition:background .25s,transform .4s cubic-bezier(.3,1.6,.5,1);cursor:default;}
 .mph-badge sup{font-size:.7em;margin-left:.1em;}
 .mph-badge:hover,.mph-badge:focus-visible{background:var(--mph-accent);transform:rotate(6deg) scale(1.08);outline:none;}
 .mph-swash{position:relative;display:inline-block;}
@@ -211,8 +214,8 @@ const CSS = `
 .mph-l4:hover .mph-star{transform:rotate(180deg) scale(1.2);}
 
 .mph-pill{position:absolute;left:8.8%;top:72.8%;display:flex;align-items:stretch;font-size:1.72cqw;font-weight:800;line-height:1;}
-.mph-pill-a{position:relative;z-index:1;background:#fff;color:var(--mph-ink);border:.16cqw solid var(--mph-ink);border-radius:999px;padding:.72em 1.25em;}
-.mph-pill-b{display:inline-flex;align-items:center;gap:.5em;margin-left:-1.4em;padding:.72em 3.4em .72em 3.1em;background:var(--mph-accent);color:var(--mph-ink);border:.16cqw solid var(--mph-ink);border-radius:0 999px 999px 0;text-decoration:none;transition:background .25s,color .25s,padding .35s cubic-bezier(.3,1.4,.5,1);}
+.mph-pill-a{position:relative;z-index:1;background:#fff;color:#111;border:.16cqw solid var(--mph-ink);border-radius:999px;padding:.72em 1.25em;}
+.mph-pill-b{display:inline-flex;align-items:center;gap:.5em;margin-left:-1.4em;padding:.72em 3.4em .72em 3.1em;background:var(--mph-accent);color:#111;border:.16cqw solid var(--mph-ink);border-radius:0 999px 999px 0;text-decoration:none;transition:background .25s,color .25s,padding .35s cubic-bezier(.3,1.4,.5,1);}
 .mph-pill-b em{font-style:normal;display:inline-block;width:0;overflow:hidden;opacity:0;transition:width .35s,opacity .25s;}
 .mph-pill-b:hover,.mph-pill-b:focus-visible{background:var(--mph-ink);color:var(--mph-paper);padding-right:2.4em;outline:none;}
 .mph-pill-b:hover em,.mph-pill-b:focus-visible em{width:1em;opacity:1;}
@@ -224,6 +227,9 @@ const CSS = `
 .mph-curl{position:absolute;left:43.2%;top:52.5%;width:5.6%;aspect-ratio:1;overflow:visible;pointer-events:none;}
 .mph-curl path{fill:none;stroke:var(--mph-ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;animation:mph-draw 1.4s 1s cubic-bezier(.6,0,.2,1) both;}
 
+.mph-notes{position:absolute;left:8.8%;top:82%;margin:0;padding:0;list-style:none;font-size:1.15cqw;font-weight:700;line-height:1.45;}
+.mph-notes li{display:flex;gap:.55em;align-items:baseline;}
+.mph-notes li::before{content:"";flex:none;width:.6em;height:.6em;border-radius:50%;background:var(--mph-accent);border:.1cqw solid var(--mph-ink);transform:translateY(.05em);}
 .mph-services{position:absolute;left:4.6%;bottom:4.6%;display:flex;gap:4cqw;margin:0;padding:0;list-style:none;font-size:1.3cqw;font-weight:800;}
 .mph-services li{position:relative;cursor:default;padding-bottom:.25em;}
 .mph-services li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.18em;background:var(--mph-accent);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.6,0,.2,1);}
@@ -239,7 +245,7 @@ const CSS = `
 .mph-char svg{display:block;width:100%;height:100%;overflow:visible;}
 .mph-tagwig{transform-box:fill-box;transform-origin:50% 0;}
 .mph-happy .mph-tagwig{animation:mph-wiggle .9s cubic-bezier(.3,1.6,.5,1);}
-.mph-bubble{position:absolute;left:-4%;top:6%;max-width:46%;background:#fff;color:var(--mph-ink);border:.16cqw solid var(--mph-ink);border-radius:1.4em 1.4em 1.4em .2em;padding:.8em 1.1em;font-size:1.3cqw;font-weight:800;line-height:1.2;text-align:left;box-shadow:.35cqw .35cqw 0 var(--mph-accent);transform-origin:0 100%;transform:scale(0) rotate(-8deg);opacity:0;transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .2s;pointer-events:none;}
+.mph-bubble{position:absolute;left:-4%;top:6%;max-width:46%;background:#fff;color:#111;border:.16cqw solid var(--mph-ink);border-radius:1.4em 1.4em 1.4em .2em;padding:.8em 1.1em;font-size:1.3cqw;font-weight:800;line-height:1.2;text-align:left;box-shadow:.35cqw .35cqw 0 var(--mph-accent);transform-origin:0 100%;transform:scale(0) rotate(-8deg);opacity:0;transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .2s;pointer-events:none;}
 .mph-bubble[data-on="true"]{transform:scale(1) rotate(-4deg);opacity:1;}
 
 @keyframes mph-draw{from{stroke-dashoffset:1;}to{stroke-dashoffset:0;}}
@@ -252,11 +258,12 @@ const CSS = `
 .mph-tagline,.mph-brace{display:none;}
 .mph-reel{grid-column:3;}
 .mph-h1{left:7%;top:17cqw;font-size:10.6cqw;}
-.mph-badge{left:calc(100% + .35em);top:.1em;font-size:.22em;}
-.mph-pill{left:7%;top:72cqw;font-size:3.5cqw;}
-.mph-flower{left:auto;right:6%;top:68cqw;width:13%;}
+.mph-badge{left:calc(100% + .3em);top:-.1em;font-size:.15em;white-space:normal;width:8.5em;text-align:center;line-height:1.15;border-radius:46%;padding:.7em .9em;}
+.mph-pill{left:7%;top:68cqw;font-size:3.5cqw;}
+.mph-notes{left:7%;right:7%;top:78cqw;font-size:2.9cqw;}
+.mph-flower{left:auto;right:6%;top:64cqw;width:13%;}
 .mph-curl{left:auto;right:4%;top:46cqw;width:11%;}
-.mph-services{left:7%;right:7%;bottom:auto;top:86cqw;flex-wrap:wrap;gap:1.6cqw 5cqw;font-size:3cqw;}
+.mph-services{left:7%;right:7%;bottom:auto;top:89cqw;flex-wrap:wrap;gap:1.6cqw 5cqw;font-size:3cqw;}
 .mph-rule-l{left:3%;top:22cqw;height:12cqw;}
 .mph-rule-r{left:95%;top:auto;bottom:40cqw;height:12cqw;}
 .mph-char{left:12%;width:76%;bottom:-.6%;}
@@ -301,6 +308,7 @@ export default function MascotPortfolioHero({
   seeking = "UI / Graphic",
   href,
   services = DEFAULT_SERVICES,
+  notes = [],
   greetings = DEFAULT_GREETINGS,
   characterLabel = "Say hi to the character",
   skin = "#f7cfb0",
@@ -595,9 +603,17 @@ export default function MascotPortfolioHero({
         <div className="mph-flower" aria-hidden="true">
           <svg viewBox="0 0 120 120">
             <path d={FLOWER} />
-            <circle cx="60" cy="60" r="4" fill="none" stroke={ink} strokeWidth="2" />
+            <circle cx="60" cy="60" r="4" fill="none" style={{ stroke: ink }} strokeWidth="2" />
           </svg>
         </div>
+
+        {notes.length > 0 && (
+          <ul className="mph-notes">
+            {notes.map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+          </ul>
+        )}
 
         <ul className="mph-services">
           {services.map((s) => (
@@ -662,12 +678,12 @@ export default function MascotPortfolioHero({
             <ellipse cx="300" cy="712" rx="250" ry="16" fill="#000" opacity="0.08" />
 
             <g ref={set("body")}>
-              <path d="M28 730 C40 646 104 604 206 588 L394 588 C496 604 560 646 572 730 Z" fill={shirt} />
+              <path d="M28 730 C40 646 104 604 206 588 L394 588 C496 604 560 646 572 730 Z" style={{ fill: shirt }} />
               <path d="M28 730 C40 646 104 604 206 588 L394 588 C496 604 560 646 572 730 Z" fill={u("cloth")} />
               <path d="M246 500 L354 500 L360 600 Q300 624 240 600 Z" fill={skin} />
               <path d="M246 500 L354 500 L360 600 Q300 624 240 600 Z" fill={u("neck")} />
-              <path d="M236 566 Q262 604 300 628 L250 668 Q214 628 194 594 Z" fill={shirt} />
-              <path d="M364 566 Q338 604 300 628 L350 668 Q386 628 406 594 Z" fill={shirt} />
+              <path d="M236 566 Q262 604 300 628 L250 668 Q214 628 194 594 Z" style={{ fill: shirt }} />
+              <path d="M364 566 Q338 604 300 628 L350 668 Q386 628 406 594 Z" style={{ fill: shirt }} />
               <path d="M236 566 Q262 604 300 628 L250 668 Q214 628 194 594 Z M364 566 Q338 604 300 628 L350 668 Q386 628 406 594 Z" fill="#fff" opacity="0.07" stroke="#000" strokeOpacity="0.4" strokeWidth="2" />
               <rect x="288" y="628" width="24" height="102" fill="#fff" opacity="0.05" stroke="#000" strokeOpacity="0.35" strokeWidth="2" />
               <circle cx="300" cy="656" r="6" fill="#2a2a2c" stroke="#000" strokeOpacity="0.5" />

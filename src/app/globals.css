@@ -17,6 +17,7 @@
   --accent-foreground: #111111;
   --green: #5fb57a;
   --grid-line: rgb(17 17 17 / 0.07);
+  --mascot-shirt: #18181a;
 
   /* Anciens jetons « verre », conservés pour les composants existants. */
   --glass-bg: var(--surface);
@@ -35,6 +36,7 @@
   --accent-foreground: #111111;
   --green: #5fb57a;
   --grid-line: rgb(236 231 218 / 0.06);
+  --mascot-shirt: #2e4a37;
   --card-shadow: 4px 4px 0 var(--green);
 }
 
