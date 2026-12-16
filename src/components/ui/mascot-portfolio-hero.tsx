@@ -154,24 +154,6 @@ function room(): { back: Seg[]; rays: Seg[]; depth: string[] } {
 
 const ROOM = room()
 
-/** Five irregular petals, closed, as one outline. */
-function flowerPath() {
-  const n = 180
-  const lens = [1, 0.84, 0.95, 0.78, 0.9]
-  let d = ""
-  for (let i = 0; i <= n; i++) {
-    const a = (i / n) * Math.PI * 2
-    const k = Math.floor(((a + Math.PI / 5) / (Math.PI * 2)) * 5) % 5
-    const lobe = Math.pow(Math.abs(Math.cos((a * 5) / 2)), 0.9)
-    const r = 50 * (0.3 + 0.7 * lobe * lens[k])
-    const x = 60 + Math.cos(a - Math.PI / 2) * r
-    const y = 60 + Math.sin(a - Math.PI / 2) * r
-    d += (i ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1)
-  }
-  return d + "Z"
-}
-
-const FLOWER = flowerPath()
 
 /* ----------------------------------------------------------------- styles */
 
@@ -223,10 +205,14 @@ const CSS = `
 .mph-pill-b:hover,.mph-pill-b:focus-visible{background:var(--mph-ink);color:var(--mph-paper);padding-right:2.4em;outline:none;}
 .mph-pill-b:hover em,.mph-pill-b:focus-visible em{width:1em;opacity:1;}
 
-.mph-flower{position:absolute;left:43.6%;top:61.5%;width:7.4%;aspect-ratio:1;animation:mph-spin 22s linear infinite;cursor:grab;}
+.mph-flower{position:absolute;left:38.6%;top:62.5%;width:7.2%;aspect-ratio:1;animation:mph-float 5s ease-in-out infinite;cursor:default;}
 .mph-flower svg{display:block;width:100%;height:100%;overflow:visible;transition:transform .5s cubic-bezier(.3,1.8,.5,1);}
-.mph-flower:hover svg{transform:scale(1.18) rotate(40deg);}
-.mph-flower path{fill:#fff;stroke:var(--mph-ink);stroke-width:2.6;stroke-linejoin:round;}
+.mph-flower:hover svg{transform:scale(1.14) rotate(-6deg);}
+.mph-flower .win{fill:#fff;stroke:#111;stroke-width:3;}
+.mph-flower .bar{fill:var(--mph-accent);stroke:#111;stroke-width:3;}
+.mph-flower .dot{fill:#fff;stroke:#111;stroke-width:1.6;}
+.mph-flower .code{fill:none;stroke:#111;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;}
+.mph-flower .cursor{fill:#111;stroke:#fff;stroke-width:2.5;stroke-linejoin:round;}
 .mph-curl{position:absolute;left:50.6%;top:48.5%;width:5.6%;aspect-ratio:1;overflow:visible;pointer-events:none;}
 .mph-curl path{fill:none;stroke:var(--mph-ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;animation:mph-draw 1.4s 1s cubic-bezier(.6,0,.2,1) both;}
 
@@ -252,7 +238,7 @@ const CSS = `
 .mph-bubble[data-on="true"]{transform:scale(1) rotate(-4deg);opacity:1;}
 
 @keyframes mph-draw{from{stroke-dashoffset:1;}to{stroke-dashoffset:0;}}
-@keyframes mph-spin{to{transform:rotate(360deg);}}
+@keyframes mph-float{0%,100%{transform:translateY(0) rotate(8deg);}50%{transform:translateY(-6%) rotate(2deg);}}
 @keyframes mph-wiggle{0%{transform:rotate(0);}25%{transform:rotate(-14deg);}55%{transform:rotate(9deg);}80%{transform:rotate(-4deg);}100%{transform:rotate(0);}}
 
 @container mph (orientation: portrait){
@@ -624,10 +610,16 @@ export default function MascotPortfolioHero({
         </ul>
         </div>
 
+        {/* Fenêtre de navigateur avec balise de code et curseur : le web, cœur du BUT MMI. */}
         <div className="mph-flower" aria-hidden="true">
           <svg viewBox="0 0 120 120">
-            <path d={FLOWER} />
-            <circle cx="60" cy="60" r="4" fill="none" style={{ stroke: ink }} strokeWidth="2" />
+            <rect className="win" x="10" y="20" width="100" height="78" rx="12" />
+            <path className="bar" d="M10 32 Q10 20 22 20 H98 Q110 20 110 32 V40 H10 Z" />
+            <circle className="dot" cx="23" cy="30" r="3.6" />
+            <circle className="dot" cx="34" cy="30" r="3.6" />
+            <circle className="dot" cx="45" cy="30" r="3.6" />
+            <path className="code" d="M40 56 L28 68 L40 80 M80 56 L92 68 L80 80 M66 52 L54 84" />
+            <path className="cursor" d="M84 78 L84 112 L92 104 L98 116 L104 113 L98 101 L109 101 Z" />
           </svg>
         </div>
 

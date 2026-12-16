@@ -51,12 +51,12 @@ export default async function HomePage() {
           bracketed="S"
           headingLabel={`${site.name} — ${site.role}, portfolio`}
           seekingLabel="Stage*"
-          seeking="BUT MMI · 2ᵉ année"
+          seeking="Me contacter"
           notes={(site.availabilityPeriods ?? []).map((period, i) =>
             i === 0 ? period : `ou ${period.charAt(0).toLowerCase()}${period.slice(1)}`,
           )}
-          href="/parcours"
-          notesTitle="Disponibilités"
+          href="/contact"
+          notesTitle="Disponibilités stage"
           services={["Développement web", "UI / UX design", "SEO"]}
           characterLabel="Dire bonjour à la mascotte"
           greetings={[
