@@ -33,7 +33,7 @@ export default async function ProjectsPage() {
         Faites défiler pour feuilleter mes projets, puis cliquez sur une carte pour découvrir le projet en détail.
       </PageHeading>
       {/* Pleine largeur, au-delà du conteneur central. */}
-      <div className="mx-[calc(50%-50vw)] w-screen">
+      <div className="mx-[calc(50%-50vw)] -mt-14 w-screen sm:-mt-16">
         <ProjectDeck projects={deck} />
       </div>
     </>
