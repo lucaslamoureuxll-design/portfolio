@@ -75,7 +75,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           >
             Aller au contenu
           </a>
-          <Header label={site.headerLabel || site.name} name={site.name} resume={site.resume || undefined} />
+          <Header label={site.headerLabel || site.name} resume={site.resume || undefined} />
           <main id="contenu" className="mx-auto w-full max-w-6xl flex-1 px-4 pt-10 sm:px-6 sm:pt-16">
             {children}
           </main>

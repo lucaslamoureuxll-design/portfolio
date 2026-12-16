@@ -30,7 +30,7 @@ export default async function HomePage() {
       {/* Hero : affiche avec la mascotte animée (pleine largeur, sous la barre de navigation) */}
       <div className="-mt-10 mx-[calc(50%-50vw)] w-screen sm:-mt-16">
         <MascotPortfolioHero
-          height="calc(100svh - 4.75rem)"
+          height="calc(100svh - 4rem)"
           minHeight="520px"
           paper="var(--background)"
           ink="var(--foreground)"
@@ -51,11 +51,12 @@ export default async function HomePage() {
           bracketed="S"
           headingLabel={`${site.name} — ${site.role}, portfolio`}
           seekingLabel="Stage*"
-          seeking="Me contacter"
+          seeking="BUT MMI · 2ᵉ année"
           notes={(site.availabilityPeriods ?? []).map((period, i) =>
             i === 0 ? period : `ou ${period.charAt(0).toLowerCase()}${period.slice(1)}`,
           )}
-          href="/contact"
+          href="/parcours"
+          notesTitle="Disponibilités"
           services={["Développement web", "UI / UX design", "SEO"]}
           characterLabel="Dire bonjour à la mascotte"
           greetings={[

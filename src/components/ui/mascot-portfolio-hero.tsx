@@ -42,6 +42,8 @@ export type MascotPortfolioHeroProps = {
   services?: string[]
   /** Short lines listed under the pill (e.g. availability dates). */
   notes?: string[]
+  /** Small heading above the notes. */
+  notesTitle?: string
 
   /* ---- the character ---- */
   greetings?: string[]
@@ -213,24 +215,25 @@ const CSS = `
 .mph-star{display:inline-block;font-size:.66em;vertical-align:.5em;margin-left:.02em;transition:transform .6s cubic-bezier(.3,1.6,.5,1);}
 .mph-l4:hover .mph-star{transform:rotate(180deg) scale(1.2);}
 
-.mph-pill{position:absolute;left:8.8%;top:72.8%;display:flex;align-items:stretch;font-size:1.72cqw;font-weight:800;line-height:1;}
+.mph-cta{position:absolute;z-index:2;left:8.8%;top:69.5%;display:flex;flex-direction:column;align-items:center;gap:1.15cqw;}
+.mph-pill{position:relative;display:flex;align-items:stretch;font-size:1.72cqw;font-weight:800;line-height:1;}
 .mph-pill-a{position:relative;z-index:1;background:#fff;color:#111;border:.16cqw solid var(--mph-ink);border-radius:999px;padding:.72em 1.25em;}
 .mph-pill-b{display:inline-flex;align-items:center;gap:.5em;margin-left:-1.4em;padding:.72em 3.4em .72em 3.1em;background:var(--mph-accent);color:#111;border:.16cqw solid var(--mph-ink);border-radius:0 999px 999px 0;text-decoration:none;transition:background .25s,color .25s,padding .35s cubic-bezier(.3,1.4,.5,1);}
 .mph-pill-b em{font-style:normal;display:inline-block;width:0;overflow:hidden;opacity:0;transition:width .35s,opacity .25s;}
 .mph-pill-b:hover,.mph-pill-b:focus-visible{background:var(--mph-ink);color:var(--mph-paper);padding-right:2.4em;outline:none;}
 .mph-pill-b:hover em,.mph-pill-b:focus-visible em{width:1em;opacity:1;}
 
-.mph-flower{position:absolute;left:35.4%;top:64%;width:7.4%;aspect-ratio:1;animation:mph-spin 22s linear infinite;cursor:grab;}
+.mph-flower{position:absolute;left:43.6%;top:61.5%;width:7.4%;aspect-ratio:1;animation:mph-spin 22s linear infinite;cursor:grab;}
 .mph-flower svg{display:block;width:100%;height:100%;overflow:visible;transition:transform .5s cubic-bezier(.3,1.8,.5,1);}
 .mph-flower:hover svg{transform:scale(1.18) rotate(40deg);}
 .mph-flower path{fill:#fff;stroke:var(--mph-ink);stroke-width:2.6;stroke-linejoin:round;}
-.mph-curl{position:absolute;left:43.2%;top:52.5%;width:5.6%;aspect-ratio:1;overflow:visible;pointer-events:none;}
+.mph-curl{position:absolute;left:50.6%;top:48.5%;width:5.6%;aspect-ratio:1;overflow:visible;pointer-events:none;}
 .mph-curl path{fill:none;stroke:var(--mph-ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;animation:mph-draw 1.4s 1s cubic-bezier(.6,0,.2,1) both;}
 
-.mph-notes{position:absolute;left:8.8%;top:82%;margin:0;padding:0;list-style:none;font-size:1.15cqw;font-weight:700;line-height:1.45;}
-.mph-notes li{display:flex;gap:.55em;align-items:baseline;}
-.mph-notes li::before{content:"";flex:none;width:.6em;height:.6em;border-radius:50%;background:var(--mph-accent);border:.1cqw solid var(--mph-ink);transform:translateY(.05em);}
-.mph-services{position:absolute;left:4.6%;bottom:4.6%;display:flex;gap:4cqw;margin:0;padding:0;list-style:none;font-size:1.3cqw;font-weight:800;}
+.mph-notes{margin:0;text-align:center;font-size:1.12cqw;font-weight:700;line-height:1.4;}
+.mph-notes p{margin:0 0 .25em;font-size:.78em;font-weight:900;letter-spacing:.14em;text-transform:uppercase;}
+.mph-notes ul{margin:0;padding:0;list-style:none;}
+.mph-services{display:flex;justify-content:center;gap:3.2cqw;margin:0;padding:0;list-style:none;font-size:1.3cqw;font-weight:800;}
 .mph-services li{position:relative;cursor:default;padding-bottom:.25em;}
 .mph-services li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.18em;background:var(--mph-accent);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.6,0,.2,1);}
 .mph-services li:hover::after{transform:scaleX(1);}
@@ -240,7 +243,7 @@ const CSS = `
 .mph-rule-l{left:3.7%;top:23%;height:13%;}
 .mph-rule-r{left:94.8%;top:66%;height:13%;}
 
-.mph-char{position:absolute;left:55.5%;bottom:-1.2%;width:40.5%;aspect-ratio:600/720;padding:0;margin:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:40% 40% 8% 8%;}
+.mph-char{position:absolute;left:55.5%;bottom:3.5%;width:40.5%;aspect-ratio:600/720;padding:0;margin:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:40% 40% 8% 8%;}
 .mph-char:focus-visible{outline:.2cqw dashed var(--mph-ink);outline-offset:.4cqw;}
 .mph-char svg{display:block;width:100%;height:100%;overflow:visible;}
 .mph-tagwig{transform-box:fill-box;transform-origin:50% 0;}
@@ -259,14 +262,15 @@ const CSS = `
 .mph-reel{grid-column:3;}
 .mph-h1{left:7%;top:17cqw;font-size:10.6cqw;}
 .mph-badge{left:calc(100% + .3em);top:-.1em;font-size:.15em;white-space:normal;width:8.5em;text-align:center;line-height:1.15;border-radius:46%;padding:.7em .9em;}
-.mph-pill{left:7%;top:68cqw;font-size:3.5cqw;}
-.mph-notes{left:7%;right:7%;top:78cqw;font-size:2.9cqw;}
-.mph-flower{left:auto;right:6%;top:64cqw;width:13%;}
+.mph-cta{left:7%;right:7%;top:63cqw;gap:2.4cqw;}
+.mph-pill{font-size:3.5cqw;}
+.mph-notes{font-size:2.9cqw;}
+.mph-flower{left:auto;right:3%;top:60cqw;width:12%;}
 .mph-curl{left:auto;right:4%;top:46cqw;width:11%;}
-.mph-services{left:7%;right:7%;bottom:auto;top:89cqw;flex-wrap:wrap;gap:1.6cqw 5cqw;font-size:3cqw;}
+.mph-services{flex-wrap:wrap;gap:1.6cqw 5cqw;font-size:3cqw;}
 .mph-rule-l{left:3%;top:22cqw;height:12cqw;}
 .mph-rule-r{left:95%;top:auto;bottom:40cqw;height:12cqw;}
-.mph-char{left:12%;width:76%;bottom:-.6%;}
+.mph-char{left:18%;width:64%;bottom:1.5%;}
 .mph-bubble{font-size:3cqw;left:-8%;top:2%;max-width:52%;}
 }
 
@@ -309,6 +313,7 @@ export default function MascotPortfolioHero({
   href,
   services = DEFAULT_SERVICES,
   notes = [],
+  notesTitle,
   greetings = DEFAULT_GREETINGS,
   characterLabel = "Say hi to the character",
   skin = "#f7cfb0",
@@ -587,6 +592,7 @@ export default function MascotPortfolioHero({
           <path pathLength={1} d="M92 8 C70 6 52 22 58 40 C63 56 84 52 80 36 C76 22 50 30 40 48 C32 62 26 74 16 84 M14 66 L14 86 L34 86" />
         </svg>
 
+        <div className="mph-cta">
         <div className="mph-pill">
           <span className="mph-pill-a">{seekingLabel}</span>
           {href ? (
@@ -600,19 +606,15 @@ export default function MascotPortfolioHero({
           )}
         </div>
 
-        <div className="mph-flower" aria-hidden="true">
-          <svg viewBox="0 0 120 120">
-            <path d={FLOWER} />
-            <circle cx="60" cy="60" r="4" fill="none" style={{ stroke: ink }} strokeWidth="2" />
-          </svg>
-        </div>
-
         {notes.length > 0 && (
-          <ul className="mph-notes">
-            {notes.map((n) => (
-              <li key={n}>{n}</li>
-            ))}
-          </ul>
+          <div className="mph-notes">
+            {notesTitle && <p>{notesTitle}</p>}
+            <ul>
+              {notes.map((n) => (
+                <li key={n}>{n}</li>
+              ))}
+            </ul>
+          </div>
         )}
 
         <ul className="mph-services">
@@ -620,6 +622,15 @@ export default function MascotPortfolioHero({
             <li key={s}>{s}</li>
           ))}
         </ul>
+        </div>
+
+        <div className="mph-flower" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <path d={FLOWER} />
+            <circle cx="60" cy="60" r="4" fill="none" style={{ stroke: ink }} strokeWidth="2" />
+          </svg>
+        </div>
+
 
         <button
           ref={charRef}
@@ -675,17 +686,17 @@ export default function MascotPortfolioHero({
               </clipPath>
             </defs>
 
-            <ellipse cx="300" cy="712" rx="250" ry="16" fill="#000" opacity="0.08" />
+            <ellipse cx="300" cy="736" rx="240" ry="14" fill="#000" opacity="0.1" />
 
             <g ref={set("body")}>
-              <path d="M28 730 C40 646 104 604 206 588 L394 588 C496 604 560 646 572 730 Z" style={{ fill: shirt }} />
-              <path d="M28 730 C40 646 104 604 206 588 L394 588 C496 604 560 646 572 730 Z" fill={u("cloth")} />
+              <path d="M28 676 C40 640 104 604 206 588 L394 588 C496 604 560 640 572 676 C580 702 566 720 540 720 L60 720 C34 720 20 702 28 676 Z" style={{ fill: shirt }} />
+              <path d="M28 676 C40 640 104 604 206 588 L394 588 C496 604 560 640 572 676 C580 702 566 720 540 720 L60 720 C34 720 20 702 28 676 Z" fill={u("cloth")} />
               <path d="M246 500 L354 500 L360 600 Q300 624 240 600 Z" fill={skin} />
               <path d="M246 500 L354 500 L360 600 Q300 624 240 600 Z" fill={u("neck")} />
               <path d="M236 566 Q262 604 300 628 L250 668 Q214 628 194 594 Z" style={{ fill: shirt }} />
               <path d="M364 566 Q338 604 300 628 L350 668 Q386 628 406 594 Z" style={{ fill: shirt }} />
               <path d="M236 566 Q262 604 300 628 L250 668 Q214 628 194 594 Z M364 566 Q338 604 300 628 L350 668 Q386 628 406 594 Z" fill="#fff" opacity="0.07" stroke="#000" strokeOpacity="0.4" strokeWidth="2" />
-              <rect x="288" y="628" width="24" height="102" fill="#fff" opacity="0.05" stroke="#000" strokeOpacity="0.35" strokeWidth="2" />
+              <rect x="288" y="628" width="24" height="90" fill="#fff" opacity="0.05" stroke="#000" strokeOpacity="0.35" strokeWidth="2" />
               <circle cx="300" cy="656" r="6" fill="#2a2a2c" stroke="#000" strokeOpacity="0.5" />
               <circle cx="300" cy="698" r="6" fill="#2a2a2c" stroke="#000" strokeOpacity="0.5" />
             </g>

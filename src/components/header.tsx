@@ -15,7 +15,7 @@ const NAV = [
 ];
 
 const iconButton =
-  "glass-press flex size-9 items-center justify-center rounded-full border-[1.5px] border-ink bg-surface text-foreground hover:bg-green hover:text-[#111]";
+  "glass-press flex size-8 items-center justify-center rounded-full border-[1.5px] border-ink bg-surface text-foreground hover:bg-green hover:text-[#111]";
 
 function SearchButton() {
   return (
@@ -26,21 +26,12 @@ function SearchButton() {
       title="Recherche rapide (Ctrl + K)"
       className={iconButton}
     >
-      <SearchIcon className="size-[17px]" />
+      <SearchIcon className="size-[15px]" />
     </button>
   );
 }
 
-function initialsOf(name: string) {
-  return name
-    .split(/\s+/)
-    .map((part) => part[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
-}
-
-export function Header({ label, name, resume }: { label: string; name: string; resume?: string }) {
+export function Header({ label, resume }: { label: string; resume?: string }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -60,16 +51,14 @@ export function Header({ label, name, resume }: { label: string; name: string; r
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4">
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 rounded-full border-[1.5px] border-ink bg-surface/95 pr-2 pl-2 shadow-[3px_3px_0_var(--ink-border)]">
-        <Link href="/" className="group flex min-w-0 items-center gap-2.5" onClick={() => setOpen(false)}>
-          <span
-            aria-hidden="true"
-            className="display grid size-10 shrink-0 place-items-center rounded-full border-[1.5px] border-ink bg-green text-sm text-[#111] transition-transform duration-300 group-hover:-rotate-12"
-          >
-            {initialsOf(name)}
-          </span>
-          <span className="min-w-0 truncate text-sm font-extrabold tracking-tight uppercase">{label}</span>
+    <header className="sticky top-0 z-40 px-3 pt-2.5 sm:px-6 sm:pt-3">
+      <div className="mx-auto flex h-11 max-w-5xl items-center justify-between gap-3 rounded-full border-[1.5px] border-ink bg-surface/95 pr-1.5 pl-3 shadow-[2px_2px_0_var(--ink-border)]">
+        <Link
+          href="/"
+          className="min-w-0 truncate pl-2 text-xs font-extrabold tracking-tight uppercase hover:text-accent"
+          onClick={() => setOpen(false)}
+        >
+          {label}
         </Link>
 
         <nav aria-label="Navigation principale" className="hidden items-center gap-1 md:flex">
@@ -78,7 +67,7 @@ export function Header({ label, name, resume }: { label: string; name: string; r
               key={item.href}
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
-              className={`glass-press inline-flex items-center gap-1.5 rounded-full border-[1.5px] px-3.5 py-1.5 text-sm font-bold ${
+              className={`glass-press inline-flex items-center gap-1 rounded-full border-[1.5px] px-3 py-0.5 text-[13px] font-bold ${
                 isActive(item.href)
                   ? "border-ink bg-green text-[#111]"
                   : "border-transparent text-foreground hover:border-ink"
@@ -96,7 +85,7 @@ export function Header({ label, name, resume }: { label: string; name: string; r
               href={resume}
               target="_blank"
               rel="noopener noreferrer"
-              className="glass-press hidden h-9 items-center rounded-full border-[1.5px] border-ink bg-foreground px-4 text-sm font-bold text-background hover:bg-green hover:text-[#111] lg:inline-flex"
+              className="glass-press hidden h-8 items-center rounded-full border-[1.5px] border-ink bg-foreground px-3.5 text-[13px] font-bold text-background hover:bg-green hover:text-[#111] lg:inline-flex"
             >
               Mon CV
             </a>
@@ -111,7 +100,7 @@ export function Header({ label, name, resume }: { label: string; name: string; r
             aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
             className={`${iconButton} md:hidden`}
           >
-            {open ? <CloseIcon className="size-5" /> : <MenuIcon className="size-5" />}
+            {open ? <CloseIcon className="size-[18px]" /> : <MenuIcon className="size-[18px]" />}
           </button>
         </div>
       </div>
@@ -120,7 +109,7 @@ export function Header({ label, name, resume }: { label: string; name: string; r
         <nav
           id="mobile-nav"
           aria-label="Navigation mobile"
-          className="menu-sheet fixed inset-x-0 top-[4.75rem] bottom-0 z-40 overflow-y-auto border-t-[1.5px] border-ink bg-background px-5 pt-6 pb-10 md:hidden"
+          className="menu-sheet fixed inset-x-0 top-[3.75rem] bottom-0 z-40 overflow-y-auto border-t-[1.5px] border-ink bg-background px-5 pt-6 pb-10 md:hidden"
         >
           <ul className="flex flex-col">
             {NAV.map((item, i) => (

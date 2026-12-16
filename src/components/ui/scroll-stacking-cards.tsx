@@ -49,7 +49,7 @@ export function ProjectDeck({ projects, ground = "var(--background)", className,
   const count = projects.length;
   const { scrollYProgress } = useScroll({ target: deck, offset: ["start start", "end end"] });
   // Lissage léger, sans rebond : suit la molette de près.
-  const progress = useSpring(scrollYProgress, { stiffness: 380, damping: 48, mass: 0.35 });
+  const progress = useSpring(scrollYProgress, { stiffness: 520, damping: 56, mass: 0.3 });
 
   return (
     <MotionConfig reducedMotion="user">
@@ -57,10 +57,11 @@ export function ProjectDeck({ projects, ground = "var(--background)", className,
       <section
         ref={deck}
         className={cn("relative w-full", className)}
-        style={{ height: `${Math.max(1, count) * 100}svh` }}
+        // Un demi-écran de défilement par carte : le paquet se feuillette vite.
+        style={{ height: `calc(100svh + ${Math.max(0, count - 1) * STEP}svh)` }}
         aria-label="Projets"
       >
-        <div className="sticky top-0 grid h-[100svh] place-items-center overflow-hidden px-4 pt-20 pb-4 sm:pt-24 [perspective:1800px] sm:px-10 lg:px-14">
+        <div className="sticky top-0 grid h-[100svh] place-items-start justify-items-center overflow-hidden px-4 pt-16 pb-4 sm:pt-[4.5rem] [perspective:1800px] sm:px-10 lg:px-14">
           {projects.map((p, i) => (
             <Card key={p.url} p={p} i={i} count={count} progress={progress} still={reduce} ground={ground} />
           ))}
@@ -72,6 +73,7 @@ export function ProjectDeck({ projects, ground = "var(--background)", className,
 }
 
 const easeOut = (t: number) => 1 - (1 - t) ** 3;
+const STEP = 50; // hauteur de défilement (en svh) pour poser une carte
 const ENTER = 0.72; // part de l'écran de chaque carte consacrée à son arrivée
 
 /** Avancement de la carte `j` (0 sous la fenêtre, 1 posée) pour la progression `v`. */
@@ -105,18 +107,17 @@ function Card({
   const y = useTransform(progress, (v) => `${(1 - arrived(i, v, count)) * 108 - above(v) * 5}svh`);
   const rotateX = useTransform(progress, (v) => -(1 - arrived(i, v, count)) * 30 + above(v) * 5);
   const scale = useTransform(progress, (v) => 0.9 + 0.1 * arrived(i, v, count) - above(v) * 0.05);
-  const filter = useTransform(progress, (v) => `blur(${((1 - arrived(i, v, count)) ** 2 * 12 + above(v) * 1.1).toFixed(2)}px)`);
   const dim = useTransform(progress, (v) => above(v) * 0.15);
   const stillY = useTransform(progress, (v) => (arrived(i, v, count) >= 0.5 ? "0svh" : "110svh"));
 
   return (
     <motion.article
       aria-label={`${p.name} : ${p.summary}`}
-      className="col-start-1 row-start-1 w-[min(100%,calc(66svh*16/9),1200px)] origin-[50%_25%] will-change-[transform,filter] max-sm:w-full"
-      style={{ zIndex: i + 1, ...(still ? { y: stillY } : { y, rotateX, scale, filter }) }}
+      className="col-start-1 row-start-1 w-[min(100%,calc(72svh*16/9),1200px)] origin-[50%_25%] will-change-transform [backface-visibility:hidden] max-sm:w-full"
+      style={{ zIndex: i + 1, ...(still ? { y: stillY } : { y, rotateX, scale }) }}
     >
       <div
-        className="relative overflow-hidden rounded-[24px] border-[1.5px] border-ink shadow-[0_50px_90px_-35px_rgba(10,12,20,0.45)]"
+        className="relative overflow-hidden rounded-[24px] border-[1.5px] border-ink shadow-[0_24px_40px_-24px_rgba(10,12,20,0.45)]"
         style={{ background: ground }}
       >
         <div
