@@ -1,0 +1,464 @@
+{
+  "components.json": {
+    "mtime": 1797447886.755235,
+    "seen": 1797454966.9890149,
+    "ast_hash": "3251d3390a35611306f06a7610788b2b",
+    "semantic_hash": ""
+  },
+  "content/settings/site.json": {
+    "mtime": 1797447886.7559686,
+    "seen": 1797454966.9890213,
+    "ast_hash": "f2c28d0d57681323345a2a21818266b1",
+    "semantic_hash": ""
+  },
+  "eslint.config.mjs": {
+    "mtime": 1797447886.7559686,
+    "seen": 1797454966.9890237,
+    "ast_hash": "dfa1f5f6a7037bf39dc510f30b180002",
+    "semantic_hash": ""
+  },
+  "next.config.ts": {
+    "mtime": 1797447886.7559686,
+    "seen": 1797454966.989025,
+    "ast_hash": "f4c248f5257ca64df00e8a0af5ee0fd0",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1797450654.8518832,
+    "seen": 1797454966.9890265,
+    "ast_hash": "7ff52d7962f3fda02ddc9ebd539f350b",
+    "semantic_hash": ""
+  },
+  "public/admin/config.yml": {
+    "mtime": 1797447886.7575388,
+    "seen": 1797454966.9890275,
+    "ast_hash": "3d7fb4fc3967d942600fee3147342950",
+    "semantic_hash": ""
+  },
+  "src/app/api/auth/route.ts": {
+    "mtime": 1797447886.765678,
+    "seen": 1797454966.9890287,
+    "ast_hash": "adc24e1b8ca486068ff599a876cbf339",
+    "semantic_hash": ""
+  },
+  "src/app/api/callback/route.ts": {
+    "mtime": 1797447886.765678,
+    "seen": 1797454966.9890296,
+    "ast_hash": "5bb04da75ff836cc05f507917aecde65",
+    "semantic_hash": ""
+  },
+  "src/app/apple-icon.tsx": {
+    "mtime": 1797447886.765678,
+    "seen": 1797454966.9890308,
+    "ast_hash": "c87b8297428024977c0d4446af477aca",
+    "semantic_hash": ""
+  },
+  "src/app/contact/page.tsx": {
+    "mtime": 1797447886.765678,
+    "seen": 1797454966.9890323,
+    "ast_hash": "609cf85449d764e5bfa3ad751afbe023",
+    "semantic_hash": ""
+  },
+  "src/app/globals.css": {
+    "mtime": 1797453949.4348586,
+    "seen": 1797454966.9890332,
+    "ast_hash": "8963ebda6eceb25943662a85819a6677",
+    "semantic_hash": ""
+  },
+  "src/app/icon.tsx": {
+    "mtime": 1797447886.765678,
+    "seen": 1797454966.9890342,
+    "ast_hash": "269141cc6485094a3dfc49381e3a55e2",
+    "semantic_hash": ""
+  },
+  "src/app/layout.tsx": {
+    "mtime": 1797451442.3804307,
+    "seen": 1797454966.989035,
+    "ast_hash": "a83e564703360aaae0308f91df954af5",
+    "semantic_hash": ""
+  },
+  "src/app/not-found.tsx": {
+    "mtime": 1797447886.765678,
+    "seen": 1797454966.9890358,
+    "ast_hash": "6c92f2a6a76232fc854881c7749afe65",
+    "semantic_hash": ""
+  },
+  "src/app/opengraph-image.tsx": {
+    "mtime": 1797447886.765678,
+    "seen": 1797454966.9890368,
+    "ast_hash": "d5f5a20ddd0911be0e99dae7810cef94",
+    "semantic_hash": ""
+  },
+  "src/app/page.tsx": {
+    "mtime": 1797453949.4322426,
+    "seen": 1797454966.9890378,
+    "ast_hash": "1a29df91ed4b20297886a3a7addc292b",
+    "semantic_hash": ""
+  },
+  "src/app/parcours/page.tsx": {
+    "mtime": 1797447886.765678,
+    "seen": 1797454966.9890392,
+    "ast_hash": "485c026454cf653ad885650b1e0cd85f",
+    "semantic_hash": ""
+  },
+  "src/app/projets/[slug]/opengraph-image.tsx": {
+    "mtime": 1797447886.7660224,
+    "seen": 1797454966.9890401,
+    "ast_hash": "7e28e36657cd34869dc9c00020afadc4",
+    "semantic_hash": ""
+  },
+  "src/app/projets/[slug]/page.tsx": {
+    "mtime": 1797450654.852705,
+    "seen": 1797454966.9890409,
+    "ast_hash": "a81a15579383763584c327070c3cbfa3",
+    "semantic_hash": ""
+  },
+  "src/app/projets/page.tsx": {
+    "mtime": 1797451451.443799,
+    "seen": 1797454966.9890423,
+    "ast_hash": "9dccbf73613808106cb1f4958c5eda82",
+    "semantic_hash": ""
+  },
+  "src/app/robots.ts": {
+    "mtime": 1797447886.7660406,
+    "seen": 1797454966.989043,
+    "ast_hash": "308b1cc9007f017ebf4381567b32dc87",
+    "semantic_hash": ""
+  },
+  "src/app/sitemap.ts": {
+    "mtime": 1797447886.7660406,
+    "seen": 1797454966.989044,
+    "ast_hash": "dde6ce953c972d1eb945e438a881850c",
+    "semantic_hash": ""
+  },
+  "src/components/availability.tsx": {
+    "mtime": 1797447886.7660406,
+    "seen": 1797454966.989045,
+    "ast_hash": "96d9e4062a37bb464acefda07aaa59ed",
+    "semantic_hash": ""
+  },
+  "src/components/command-palette.tsx": {
+    "mtime": 1797447886.7661479,
+    "seen": 1797454966.989046,
+    "ast_hash": "31304833cc255bd506d82b0ca7b13cc7",
+    "semantic_hash": ""
+  },
+  "src/components/contact-form.tsx": {
+    "mtime": 1797447886.7661479,
+    "seen": 1797454966.9890475,
+    "ast_hash": "340928801ec444d9659d7c75e2a6faed",
+    "semantic_hash": ""
+  },
+  "src/components/copy-email-button.tsx": {
+    "mtime": 1797447886.7661479,
+    "seen": 1797454966.9890482,
+    "ast_hash": "68f6fc1e769c22035143af07bf63f58b",
+    "semantic_hash": ""
+  },
+  "src/components/footer.tsx": {
+    "mtime": 1797450654.8532016,
+    "seen": 1797454966.9890494,
+    "ast_hash": "ece6030a9ded33fc0b09decad6565507",
+    "semantic_hash": ""
+  },
+  "src/components/glass-pointer.tsx": {
+    "mtime": 1797447886.7661479,
+    "seen": 1797454966.9890501,
+    "ast_hash": "f420a8c6a56ce6f7248f925db08701ed",
+    "semantic_hash": ""
+  },
+  "src/components/glow-panel.tsx": {
+    "mtime": 1797450654.8533723,
+    "seen": 1797454966.989051,
+    "ast_hash": "1310e41726f8922c6b2852c3c1ba4d57",
+    "semantic_hash": ""
+  },
+  "src/components/header.tsx": {
+    "mtime": 1797452127.2730422,
+    "seen": 1797454966.9890518,
+    "ast_hash": "95803a18cbbe341d223efd6ca50ce775",
+    "semantic_hash": ""
+  },
+  "src/components/icons.tsx": {
+    "mtime": 1797447886.7661479,
+    "seen": 1797454966.9890528,
+    "ast_hash": "86d8da7cb9c447e0a3644ae6c93c54f8",
+    "semantic_hash": ""
+  },
+  "src/components/json-ld.tsx": {
+    "mtime": 1797447886.7661479,
+    "seen": 1797454966.9890537,
+    "ast_hash": "31a9844d5d5af39ea76450998c56f777",
+    "semantic_hash": ""
+  },
+  "src/components/markdown.tsx": {
+    "mtime": 1797447886.7661479,
+    "seen": 1797454966.9890547,
+    "ast_hash": "987fd6b10b26c02b2ff755cd6988027e",
+    "semantic_hash": ""
+  },
+  "src/components/project-carousel.tsx": {
+    "mtime": 1797447886.7661479,
+    "seen": 1797454966.9890554,
+    "ast_hash": "dd0d04ab6194ac8b0b0be941591f912b",
+    "semantic_hash": ""
+  },
+  "src/components/project-cover.tsx": {
+    "mtime": 1797447886.7661479,
+    "seen": 1797454966.9890563,
+    "ast_hash": "a96cb04d1417b003487cc855f093be2f",
+    "semantic_hash": ""
+  },
+  "src/components/project-gallery.tsx": {
+    "mtime": 1797447886.7661479,
+    "seen": 1797454966.989057,
+    "ast_hash": "11e6f1765bb7d18a90d41d600deabe11",
+    "semantic_hash": ""
+  },
+  "src/components/resume-card.tsx": {
+    "mtime": 1797447886.7661479,
+    "seen": 1797454966.9890578,
+    "ast_hash": "b06017a80790dc22cdd7487f9acda8d3",
+    "semantic_hash": ""
+  },
+  "src/components/section-heading.tsx": {
+    "mtime": 1797450654.8536663,
+    "seen": 1797454966.9890585,
+    "ast_hash": "5002446f44139d860aeb23720ea84788",
+    "semantic_hash": ""
+  },
+  "src/components/social-links.tsx": {
+    "mtime": 1797447886.7661479,
+    "seen": 1797454966.9890592,
+    "ast_hash": "62fcf35e5ba299c190b074567c03b276",
+    "semantic_hash": ""
+  },
+  "src/components/tech-badge.tsx": {
+    "mtime": 1797450654.8538268,
+    "seen": 1797454966.9890602,
+    "ast_hash": "a7e6d224b1f70d023c89d50ca3f7512d",
+    "semantic_hash": ""
+  },
+  "src/components/theme-provider.tsx": {
+    "mtime": 1797447886.7661479,
+    "seen": 1797454966.9890609,
+    "ast_hash": "ee766b9c4c8d61f1b445b4a4663b07b8",
+    "semantic_hash": ""
+  },
+  "src/components/theme-toggle.tsx": {
+    "mtime": 1797451442.3802922,
+    "seen": 1797454966.9890618,
+    "ast_hash": "039f5c43e15cef0949718617af572f98",
+    "semantic_hash": ""
+  },
+  "src/components/timeline.tsx": {
+    "mtime": 1797447886.7661479,
+    "seen": 1797454966.9890625,
+    "ast_hash": "6af421a9fdd76c2672cab276be3c62fb",
+    "semantic_hash": ""
+  },
+  "src/components/ui/mascot-portfolio-hero.tsx": {
+    "mtime": 1797454913.3573225,
+    "seen": 1797454966.9890661,
+    "ast_hash": "acb9c73f03aebd5b3ca2da2ea020062a",
+    "semantic_hash": ""
+  },
+  "src/components/ui/scroll-stacking-cards.tsx": {
+    "mtime": 1797451451.4431834,
+    "seen": 1797454966.989067,
+    "ast_hash": "7fa08376c1f929e1142112eeb8b94317",
+    "semantic_hash": ""
+  },
+  "src/components/ui/spotlight-card.tsx": {
+    "mtime": 1797447886.7661479,
+    "seen": 1797454966.9890678,
+    "ast_hash": "5aa738fe9bfbb216930fc99fb7727bdc",
+    "semantic_hash": ""
+  },
+  "src/lib/content.ts": {
+    "mtime": 1797447886.7661479,
+    "seen": 1797454966.9890685,
+    "ast_hash": "2b0f3f9766b212b7a6b12a793ee98f70",
+    "semantic_hash": ""
+  },
+  "src/lib/format.ts": {
+    "mtime": 1797447886.7667902,
+    "seen": 1797454966.9890692,
+    "ast_hash": "64acb13fdb2b5befea1aec6092aa89d5",
+    "semantic_hash": ""
+  },
+  "src/lib/og-image.tsx": {
+    "mtime": 1797447886.7667902,
+    "seen": 1797454966.9890704,
+    "ast_hash": "e21765d70f8e78788e9db275cf162879",
+    "semantic_hash": ""
+  },
+  "src/lib/site-url.ts": {
+    "mtime": 1797447886.7667902,
+    "seen": 1797454966.9890711,
+    "ast_hash": "8ccb2ab6aab8520f3d1e44b3420147ff",
+    "semantic_hash": ""
+  },
+  "src/lib/utils.ts": {
+    "mtime": 1797447886.7667902,
+    "seen": 1797454966.9890718,
+    "ast_hash": "e77879413c40a03cd79ac5d967a65fa7",
+    "semantic_hash": ""
+  },
+  "tsconfig.json": {
+    "mtime": 1797447886.7667902,
+    "seen": 1797454966.9890728,
+    "ast_hash": "ee17fd1c97c735e9f3564e3f5251f125",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1797447886.755235,
+    "seen": 1797454966.9890735,
+    "ast_hash": "c98dbebb744eadc1acc4b9f58bfe0f42",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1797447886.755235,
+    "seen": 1797454966.9890745,
+    "ast_hash": "b44c6f7f21cfa92c30a9147780f78b57",
+    "semantic_hash": ""
+  },
+  "content/experiences/2021-brevet.md": {
+    "mtime": 1797447886.7558393,
+    "seen": 1797454966.9890754,
+    "ast_hash": "3ca70472cd077daeae9b9f3bfdd58e4d",
+    "semantic_hash": ""
+  },
+  "content/experiences/2024-bac-francais.md": {
+    "mtime": 1797447886.7558973,
+    "seen": 1797454966.9890761,
+    "ast_hash": "a73208c5b0aeb70cb70e65bb3d12f354",
+    "semantic_hash": ""
+  },
+  "content/experiences/2025-bac-technologique.md": {
+    "mtime": 1797447886.7558973,
+    "seen": 1797454966.9890773,
+    "ast_hash": "30708f4450ba8c15242163c216ae4ee6",
+    "semantic_hash": ""
+  },
+  "content/experiences/2025-but-mmi-1.md": {
+    "mtime": 1797447886.7558973,
+    "seen": 1797454966.989078,
+    "ast_hash": "84c3e676f9130ea6437c2d76aed7089d",
+    "semantic_hash": ""
+  },
+  "content/experiences/2026-but-mmi-2.md": {
+    "mtime": 1797447886.7558973,
+    "seen": 1797454966.989079,
+    "ast_hash": "59ddd117a1bdf0f1c4bb33408f925f94",
+    "semantic_hash": ""
+  },
+  "content/projects/affiches-prevention-routiere.mdx": {
+    "mtime": 1797447886.7558973,
+    "seen": 1797454966.9890797,
+    "ast_hash": "f87482aca1818fb7f999e40bca67beae",
+    "semantic_hash": ""
+  },
+  "content/projects/boutique-ecommerce-electronique.mdx": {
+    "mtime": 1797447886.7559686,
+    "seen": 1797454966.9890807,
+    "ast_hash": "7766078a8f5122228ec03e2427188035",
+    "semantic_hash": ""
+  },
+  "content/projects/couloir-beach-way.mdx": {
+    "mtime": 1797450654.8882139,
+    "seen": 1797454966.9890814,
+    "ast_hash": "b66cc0e9798faf77e37055b133971942",
+    "semantic_hash": ""
+  },
+  "content/projects/site-boucherie.mdx": {
+    "mtime": 1797447886.7559686,
+    "seen": 1797454966.989082,
+    "ast_hash": "13a47933d90d668f6099b50d6b5da0e2",
+    "semantic_hash": ""
+  },
+  "public/admin/index.html": {
+    "mtime": 1797447886.7576025,
+    "seen": 1797454966.989083,
+    "ast_hash": "7ef4c5dc0d86e8e773432b18c13bfb2d",
+    "semantic_hash": ""
+  },
+  "public/cv/cv-lucas-lamoureux.pdf": {
+    "mtime": 1797447886.758537,
+    "seen": 1797454966.989084,
+    "ast_hash": "6e7d7beca113efc8de3506cabac3fa00",
+    "semantic_hash": ""
+  },
+  "public/cv/apercu-cv-lucas-lamoureux.jpg": {
+    "mtime": 1797447886.7576025,
+    "seen": 1797454966.9890847,
+    "ast_hash": "93a14cf2f784055b1d815024e7505417",
+    "semantic_hash": ""
+  },
+  "public/images/projets/affiches-prevention-routiere/01-une-seconde-peut-tout-changer.jpg": {
+    "mtime": 1797447886.758882,
+    "seen": 1797454966.9890854,
+    "ast_hash": "dd137466505d80f570fe0379648689a0",
+    "semantic_hash": ""
+  },
+  "public/images/projets/boutique-ecommerce-electronique/accueil-boutique.png": {
+    "mtime": 1797447886.758882,
+    "seen": 1797454966.9890862,
+    "ast_hash": "fad4678902cdbdad1c93414dc7e389be",
+    "semantic_hash": ""
+  },
+  "public/images/projets/couloir-beach-way/01-beach-way.webp": {
+    "mtime": 1797447886.758882,
+    "seen": 1797454966.9890869,
+    "ast_hash": "477114cccd72c8882fbf09b6bfabf5e4",
+    "semantic_hash": ""
+  },
+  "public/images/projets/site-boucherie/01-accueil.jpg": {
+    "mtime": 1797447886.758882,
+    "seen": 1797454966.9890878,
+    "ast_hash": "2198a836a33b3f6df2ebed22c828a454",
+    "semantic_hash": ""
+  },
+  "public/images/projets/site-boucherie/02-equipe.jpg": {
+    "mtime": 1797447886.7611492,
+    "seen": 1797454966.9890885,
+    "ast_hash": "12457088a45ebea148c54df0ed1d8565",
+    "semantic_hash": ""
+  },
+  "public/images/projets/site-boucherie/03-realisations.jpg": {
+    "mtime": 1797447886.7611492,
+    "seen": 1797454966.989089,
+    "ast_hash": "c9ec94f21dc701b318a78b1204b418fc",
+    "semantic_hash": ""
+  },
+  "public/images/projets/site-boucherie/04-partenaires.jpg": {
+    "mtime": 1797447886.7611492,
+    "seen": 1797454966.9890897,
+    "ast_hash": "f4c1b8622c551deb5066feb9276edecc",
+    "semantic_hash": ""
+  },
+  "public/images/projets/site-boucherie/05-tarifs.jpg": {
+    "mtime": 1797447886.7616086,
+    "seen": 1797454966.9890904,
+    "ast_hash": "d433c89a2a4a3ef3ccb85a21f81ae42d",
+    "semantic_hash": ""
+  },
+  "public/images/projets/site-boucherie/06-contact.jpg": {
+    "mtime": 1797447886.7616086,
+    "seen": 1797454966.9890914,
+    "ast_hash": "b7ce351d1d458b713c842d0d5afa4c72",
+    "semantic_hash": ""
+  },
+  "public/images/uploads/lucas-lamoureux-profil.jpg": {
+    "mtime": 1797447886.7654226,
+    "seen": 1797454966.989092,
+    "ast_hash": "70d0b133bcfac45d9cb8ecb60f370570",
+    "semantic_hash": ""
+  },
+  "package-lock.json": {
+    "mtime": 1797450654.8473678,
+    "seen": 1797454966.989093,
+    "ast_hash": "e2f47d1ed26d545098b99f31c3f5aea5",
+    "semantic_hash": ""
+  }
+}
