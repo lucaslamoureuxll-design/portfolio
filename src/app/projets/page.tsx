@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { ProjectFilters } from "@/components/project-filters";
 import { PageHeading } from "@/components/section-heading";
+import { ProjectDeck, type DeckProject } from "@/components/ui/scroll-stacking-cards";
 import { getProjects } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -9,15 +9,33 @@ export const metadata: Metadata = {
   alternates: { canonical: "/projets" },
 };
 
+/** Une image plus haute que large (affiche) est montrée en entier plutôt que recadrée. */
+function isPortrait(ratio: string) {
+  const [w, h] = ratio.split("/").map(Number);
+  return Boolean(w && h && h > w);
+}
+
 export default async function ProjectsPage() {
   const projects = await getProjects();
 
+  const deck: DeckProject[] = projects.map((p) => ({
+    name: p.title.split(" : ")[0],
+    summary: p.summary,
+    url: `/projets/${p.slug}`,
+    display: p.technologies.slice(0, 3).join(" · "),
+    image: p.cover ?? p.gallery[0]?.src,
+    fit: isPortrait(p.galleryRatio) ? "contain" : "cover",
+  }));
+
   return (
     <>
-      <PageHeading eyebrow="Projets" title="Ce que j'ai construit">
-        Une sélection de projets personnels et professionnels. Filtrez par technologie pour explorer.
+      <PageHeading eyebrow={`${projects.length} projets`} title="Ce que j'ai construit">
+        Faites défiler pour feuilleter mes projets, puis cliquez sur une carte pour découvrir le projet en détail.
       </PageHeading>
-      <ProjectFilters projects={projects} />
+      {/* Pleine largeur, au-delà du conteneur central. */}
+      <div className="mx-[calc(50%-50vw)] w-screen">
+        <ProjectDeck projects={deck} />
+      </div>
     </>
   );
 }
