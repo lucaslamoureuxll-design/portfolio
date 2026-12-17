@@ -107,7 +107,7 @@ export function ProjectCarousel({ projects }: { projects: Project[] }) {
                       rel="noopener noreferrer"
                       className="glass glass-press inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium"
                     >
-                      Démo
+                      {project.demoLabel ?? "Démo"}
                     </a>
                   )}
                 </div>

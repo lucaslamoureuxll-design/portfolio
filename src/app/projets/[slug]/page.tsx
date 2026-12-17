@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { GitHubIcon } from "@/components/icons";
+import { ExternalLinkIcon, GitHubIcon } from "@/components/icons";
 import { ProjectJsonLd } from "@/components/json-ld";
 import { Markdown } from "@/components/markdown";
 import { ProjectGallery } from "@/components/project-gallery";
@@ -75,7 +75,7 @@ export default async function ProjectPage({ params }: PageProps<"/projets/[slug]
                 rel="noopener noreferrer"
                 className="glass-press inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background shadow-lg shadow-black/15 hover:opacity-90"
               >
-                Voir le site
+                {project.demoLabel ?? "Voir le site"} <ExternalLinkIcon className="size-4" />
               </a>
             )}
             {project.github && (

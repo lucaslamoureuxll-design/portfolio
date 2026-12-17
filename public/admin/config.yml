@@ -98,6 +98,7 @@ collections:
       - { name: galleryRatio, label: "Format des images (largeur/hauteur, ex. 16/9 ou 552/800)", widget: string, required: false }
       - { name: github, label: Lien GitHub, widget: string, required: false }
       - { name: demo, label: Lien démo / site, widget: string, required: false }
+      - { name: demoLabel, label: "Texte du bouton démo (ex. Voir le site)", widget: string, required: false }
       - { name: featured, label: Mettre en avant sur l'accueil, widget: boolean, default: false }
       - { name: order, label: "Position (1 = en premier, vide = par date)", widget: number, value_type: int, required: false }
       - { name: draft, label: Brouillon (masqué), widget: boolean, default: false }
