@@ -140,7 +140,7 @@ function Card({
             </div>
           )}
         </div>
-        <Visit p={p} ground={ground} />
+        <Visit p={p} />
         <motion.div aria-hidden className="pointer-events-none absolute inset-0 bg-[#0A0C14]" style={{ opacity: still ? 0 : dim }} />
       </div>
     </motion.article>
@@ -148,11 +148,14 @@ function Card({
 }
 
 /** Le bouton, logé dans un coin découpé de la carte. */
-function Visit({ p, ground }: { p: DeckProject; ground: string }) {
+/** Étiquette du projet : couleur sable, comme les autres boutons du site. */
+const TAB = "#ece7da";
+
+function Visit({ p }: { p: DeckProject }) {
   const R = 18;
   const corner = (
     <svg aria-hidden width={R} height={R} viewBox={`0 0 ${R} ${R}`} className="block">
-      <path d={`M${R} 0 V${R} H0 A${R} ${R} 0 0 0 ${R} 0 Z`} style={{ fill: ground }} />
+      <path d={`M${R} 0 V${R} H0 A${R} ${R} 0 0 0 ${R} 0 Z`} style={{ fill: TAB }} />
     </svg>
   );
   const external = isExternal(p.url);
@@ -161,7 +164,7 @@ function Visit({ p, ground }: { p: DeckProject; ground: string }) {
       <span className="flex min-w-0 flex-col leading-tight">
         <span className="truncate text-[15px] font-extrabold tracking-[-0.015em] sm:text-[19px]">{p.name}</span>
         {p.display && (
-          <span className="truncate text-[12px] font-semibold text-muted underline-offset-4 group-hover:underline group-focus-visible:underline sm:text-[14px]">
+          <span className="truncate text-[12px] font-semibold text-[#111]/65 underline-offset-4 group-hover:underline group-focus-visible:underline sm:text-[14px]">
             {p.display}
           </span>
         )}
@@ -169,7 +172,7 @@ function Visit({ p, ground }: { p: DeckProject; ground: string }) {
     </>
   );
   const className =
-    "group flex max-w-[78vw] items-center gap-4 rounded-tl-[20px] py-3 pr-5 pl-5 text-foreground outline-none sm:max-w-none sm:gap-5 sm:py-4 sm:pr-7 sm:pl-7";
+    "group flex max-w-[78vw] items-center gap-4 rounded-tl-[20px] py-3 pr-5 pl-5 text-[#111] outline-none sm:max-w-none sm:gap-5 sm:py-4 sm:pr-7 sm:pl-7";
 
   return (
     <div className="absolute right-0 bottom-0 z-10">
@@ -182,12 +185,12 @@ function Visit({ p, ground }: { p: DeckProject; ground: string }) {
           rel="noopener noreferrer"
           aria-label={`Voir ${p.name} (nouvel onglet)`}
           className={className}
-          style={{ background: ground }}
+          style={{ background: TAB }}
         >
           {content}
         </a>
       ) : (
-        <Link href={p.url} aria-label={`Voir le projet ${p.name}`} className={className} style={{ background: ground }}>
+        <Link href={p.url} aria-label={`Voir le projet ${p.name}`} className={className} style={{ background: TAB }}>
           {content}
         </Link>
       )}
