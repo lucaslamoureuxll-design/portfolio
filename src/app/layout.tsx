@@ -4,6 +4,7 @@ import { CommandPalette } from "@/components/command-palette";
 import { Footer } from "@/components/footer";
 import { GlassPointer } from "@/components/glass-pointer";
 import { Header } from "@/components/header";
+import { RevealObserver } from "@/components/reveal-observer";
 import { ThemeProvider } from "@/components/theme-provider";
 import { getProjects, getSiteSettings } from "@/lib/content";
 import { TITLE_PREFIX } from "@/lib/seo";
@@ -75,7 +76,17 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${archivoBlack.variable} h-full antialiased`}
     >
+      <head>
+        {/* Active les animations d'apparition avant le premier affichage (pas de clignotement). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-reveal')",
+          }}
+        />
+      </head>
       <body className="flex min-h-full flex-col font-sans">
+        <RevealObserver />
         <ThemeProvider>
           <div className="ambient" aria-hidden="true" />
           <GlassPointer />

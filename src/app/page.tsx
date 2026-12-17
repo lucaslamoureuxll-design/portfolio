@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { PersonJsonLd } from "@/components/json-ld";
 import { GlowPanel } from "@/components/glow-panel";
@@ -69,12 +70,12 @@ export default async function HomePage() {
       {/* Compétences */}
       {site.skills && site.skills.length > 0 && (
         <section aria-labelledby="competences-titre" className="pt-16 pb-20 sm:pt-20 sm:pb-28">
-          <h2 id="competences-titre" className="reveal display mb-8 text-3xl sm:text-4xl">
+          <h2 id="competences-titre" data-reveal="left" className="reveal display mb-8 text-3xl sm:text-4xl">
             Compétences
           </h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {site.skills.map((group) => (
-              <GlowPanel key={group.category} className="reveal">
+            {site.skills.map((group, i) => (
+              <GlowPanel key={group.category} className="reveal" style={{ "--reveal-delay": `${i * 110}ms` } as CSSProperties}>
                 <div className="glass-card h-full rounded-[24px] p-5">
                   <h3 className="text-sm font-extrabold tracking-wide text-accent uppercase">{group.category}</h3>
                   <ul className="mt-3 flex flex-wrap gap-1.5">
@@ -93,18 +94,19 @@ export default async function HomePage() {
 
       {/* Projets mis en avant */}
       <section aria-labelledby="projets-titre" className="pb-20 sm:pb-28">
-        <div className="reveal mb-8 flex items-end justify-between gap-4">
-          <h2 id="projets-titre" className="display text-3xl sm:text-4xl">
+        <div className="mb-8 flex items-end justify-between gap-4">
+          <h2 id="projets-titre" data-reveal="left" className="reveal display text-3xl sm:text-4xl">
             Projets
           </h2>
           <Link
             href="/projets"
-            className="glass glass-press inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-sm font-bold hover:bg-green hover:text-[#111]"
+            data-reveal="right"
+            className="reveal glass glass-press inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-sm font-bold hover:bg-green hover:text-[#111]"
           >
             Voir tous les projets
           </Link>
         </div>
-        <div className="reveal">
+        <div className="reveal" data-reveal="zoom">
           <ProjectCarousel projects={carouselProjects} />
         </div>
       </section>
@@ -112,13 +114,14 @@ export default async function HomePage() {
       {/* Aperçu du parcours */}
       {experiences.length > 0 && (
         <section aria-labelledby="parcours-titre">
-          <div className="reveal mb-8 flex items-end justify-between gap-4">
-            <h2 id="parcours-titre" className="display text-3xl sm:text-4xl">
+          <div className="mb-8 flex items-end justify-between gap-4">
+            <h2 id="parcours-titre" data-reveal="left" className="reveal display text-3xl sm:text-4xl">
               Parcours
             </h2>
             <Link
               href="/parcours"
-              className="glass glass-press inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-sm font-bold hover:bg-green hover:text-[#111]"
+              data-reveal="right"
+            className="reveal glass glass-press inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-sm font-bold hover:bg-green hover:text-[#111]"
             >
               Tout le parcours
             </Link>
