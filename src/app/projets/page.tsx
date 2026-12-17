@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
   image: "/opengraph-image",
 });
 
-/** Une image plus haute que large (affiche) est montrée en entier plutôt que recadrée. */
+/** Une image plus haute que large (affiche) est montrée en entier plutôt que recadrée (projets sans couverture). */
 function isPortrait(ratio: string) {
   const [w, h] = ratio.split("/").map(Number);
   return Boolean(w && h && h > w);
@@ -27,7 +27,8 @@ export default async function ProjectsPage() {
     url: `/projets/${p.slug}`,
     display: p.technologies.slice(0, 3).join(" · "),
     image: p.cover ?? p.gallery[0]?.src,
-    fit: isPortrait(p.galleryRatio) ? "contain" : "cover",
+    // Les couvertures sont toutes au format 3:2 de la carte ; sans couverture, une affiche reste entière.
+    fit: !p.cover && isPortrait(p.galleryRatio) ? "contain" : "cover",
   }));
 
   return (

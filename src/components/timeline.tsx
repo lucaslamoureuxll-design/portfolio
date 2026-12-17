@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Experience } from "@/lib/content";
 import { formatPeriod } from "@/lib/format";
 import { Markdown } from "@/components/markdown";
@@ -6,8 +7,13 @@ import { TechBadge } from "@/components/tech-badge";
 export function Timeline({ items }: { items: Experience[] }) {
   return (
     <ol className="relative border-l border-border">
-      {items.map((item) => (
-        <li key={item.slug} className="reveal relative pb-10 pl-6 last:pb-0 sm:pl-8">
+      {items.map((item, i) => (
+        <li
+          key={item.slug}
+          data-reveal="right"
+          className="reveal relative pb-10 pl-6 last:pb-0 sm:pl-8"
+          style={{ "--reveal-delay": `${i * 120}ms` } as CSSProperties}
+        >
           <span
             aria-hidden="true"
             className={`absolute top-1.5 -left-[5px] size-[9px] rounded-full ring-4 ring-white/70 dark:ring-white/10 ${

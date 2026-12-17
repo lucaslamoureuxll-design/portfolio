@@ -74,8 +74,8 @@ export function ProjectCarousel({ projects }: { projects: Project[] }) {
             inert={i !== index}
             className="w-full shrink-0 snap-center px-1 py-4"
           >
-            <article className="glass-card grid overflow-hidden rounded-[32px] p-2 md:grid-cols-[1.25fr_1fr]">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-[26px] bg-background/40 md:aspect-auto md:min-h-[380px]">
+            <article className="glass-card grid h-full overflow-hidden rounded-[32px] p-2 md:grid-cols-[1.25fr_1fr]">
+              <div className="relative aspect-[3/2] self-start overflow-hidden rounded-[26px] bg-background/40">
                 <ProjectCover title={project.title} cover={project.cover} priority={i === 0} />
               </div>
 

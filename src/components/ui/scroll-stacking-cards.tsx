@@ -112,7 +112,7 @@ function Card({
   return (
     <motion.article
       aria-label={`${p.name} : ${p.summary}`}
-      className="col-start-1 row-start-1 w-[min(100%,calc(72svh*16/9),1200px)] origin-[50%_25%] will-change-transform [backface-visibility:hidden] max-sm:w-full"
+      className="col-start-1 row-start-1 w-[min(100%,calc(72svh*3/2),1200px)] origin-[50%_25%] will-change-transform [backface-visibility:hidden] max-sm:w-full"
       style={{ zIndex: i + 1, ...(still ? { y: stillY } : { y, rotateX, scale }) }}
     >
       <div
@@ -121,7 +121,7 @@ function Card({
       >
         <div
           className={cn(
-            "relative aspect-[16/9] w-full max-sm:aspect-[4/5]",
+            "relative aspect-[3/2] w-full",
             p.fit === "contain" && "bg-[#111]",
           )}
         >
@@ -132,7 +132,7 @@ function Card({
               fill
               priority={i < 2}
               sizes="(min-width: 1280px) 1280px, 100vw"
-              className={cn(p.fit === "contain" ? "object-contain" : "object-cover object-top")}
+              className={cn(p.fit === "contain" ? "object-contain" : "object-cover")}
             />
           ) : (
             <div className="display grid h-full place-items-center bg-green p-8 text-center text-4xl text-[#111] sm:text-6xl">
