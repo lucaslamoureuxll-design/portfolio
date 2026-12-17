@@ -1,7 +1,7 @@
-# Graph Report - portfolio  (2026-12-16)
+# Graph Report - portfolio  (2026-12-17)
 
 ## Corpus Check
-- 63 files · ~20,408 words
+- 63 files · ~20,422 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: (none) 2, .example 1, .ico 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f4060729`
+- Built from commit: `4128b3a4`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -50,16 +50,16 @@
 10. `Portfolio — Next.js · TypeScript · Tailwind CSS · Decap CMS` - 11 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `generateMetadata()` --calls--> `getSiteSettings()`  [EXTRACTED]
-  src/app/page.tsx → src/lib/content.ts
-- `HomePage()` --calls--> `GlowPanel()`  [EXTRACTED]
-  src/app/page.tsx → src/components/glow-panel.tsx
-- `HomePage()` --calls--> `PersonJsonLd()`  [EXTRACTED]
-  src/app/page.tsx → src/components/json-ld.tsx
-- `HomePage()` --calls--> `MascotPortfolioHero()`  [EXTRACTED]
-  src/app/page.tsx → src/components/ui/mascot-portfolio-hero.tsx
-- `HomePage()` --calls--> `getExperiences()`  [EXTRACTED]
-  src/app/page.tsx → src/lib/content.ts
+- `RootLayout()` --calls--> `Footer()`  [EXTRACTED]
+  src/app/layout.tsx → src/components/footer.tsx
+- `RootLayout()` --calls--> `getProjects()`  [EXTRACTED]
+  src/app/layout.tsx → src/lib/content.ts
+- `RootLayout()` --calls--> `getSiteSettings()`  [EXTRACTED]
+  src/app/layout.tsx → src/lib/content.ts
+- `Header()` --calls--> `CloseIcon()`  [EXTRACTED]
+  src/components/header.tsx → src/components/icons.tsx
+- `GlowCard()` --calls--> `cn()`  [EXTRACTED]
+  src/components/ui/spotlight-card.tsx → src/lib/utils.ts
 
 ## Import Cycles
 - None detected.

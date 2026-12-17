@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "content/settings/site.json": {
-    "mtime": 1797455901.321549,
-    "seen": 1797455974.1409461,
-    "ast_hash": "df19f8aa5386b4cd2123dbdd9b8e319a",
+    "mtime": 1797458154.8767285,
+    "seen": 1797548107.1480894,
+    "ast_hash": "73688e84c360e385e68c42d8c12567df",
     "semantic_hash": ""
   },
   "eslint.config.mjs": {
@@ -252,9 +252,9 @@
     "semantic_hash": ""
   },
   "src/components/ui/scroll-stacking-cards.tsx": {
-    "mtime": 1797456520.4925776,
-    "seen": 1797456549.277455,
-    "ast_hash": "6538b985b93710fc8f701ed3ca9659fc",
+    "mtime": 1797548048.783424,
+    "seen": 1797548107.148136,
+    "ast_hash": "afd5339ca603b78d3093fa5f7299680d",
     "semantic_hash": ""
   },
   "src/components/ui/spotlight-card.tsx": {
@@ -372,15 +372,9 @@
     "semantic_hash": ""
   },
   "public/cv/cv-lucas-lamoureux.pdf": {
-    "mtime": 1797447886.758537,
-    "seen": 1797454966.989084,
-    "ast_hash": "6e7d7beca113efc8de3506cabac3fa00",
-    "semantic_hash": ""
-  },
-  "public/cv/apercu-cv-lucas-lamoureux.jpg": {
-    "mtime": 1797447886.7576025,
-    "seen": 1797454966.9890847,
-    "ast_hash": "93a14cf2f784055b1d815024e7505417",
+    "mtime": 1797458154.823488,
+    "seen": 1797548107.148157,
+    "ast_hash": "f82fff00cef145f8991cb9b0daddce4b",
     "semantic_hash": ""
   },
   "public/images/projets/affiches-prevention-routiere/01-une-seconde-peut-tout-changer.jpg": {
@@ -477,6 +471,12 @@
     "mtime": 1797456164.397369,
     "seen": 1797456549.2775118,
     "ast_hash": "424ef1b0085d1b4b33302b68b9f34392",
+    "semantic_hash": ""
+  },
+  "public/cv/apercu-cv-lucas-lamoureux-v3.jpg": {
+    "mtime": 1797458154.870215,
+    "seen": 1797548107.1481583,
+    "ast_hash": "ce0100b609a87b6eb80fca1ad6796bbc",
     "semantic_hash": ""
   },
   "package-lock.json": {
