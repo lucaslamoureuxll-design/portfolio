@@ -62,6 +62,8 @@ export type Project = {
   galleryRatio: string;
   github?: string;
   demo?: string;
+  /** Texte du bouton du lien démo (par défaut « Voir le site » / « Démo »). */
+  demoLabel?: string;
   featured: boolean;
   /** Position dans les listes (1 = en premier). Les projets sans ordre suivent, du plus récent au plus ancien. */
   order?: number;
@@ -144,6 +146,7 @@ export async function getProjects(): Promise<Project[]> {
         : "1736/986",
       github: data.github || undefined,
       demo: data.demo || undefined,
+      demoLabel: data.demoLabel || undefined,
       featured: Boolean(data.featured),
       order: typeof data.order === "number" ? data.order : undefined,
       draft: Boolean(data.draft),
