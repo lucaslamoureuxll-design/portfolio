@@ -223,9 +223,9 @@ body {
   /* Apparition des éléments au défilement — CSS pur, sans JavaScript. */
   @supports (animation-timeline: view()) {
     .reveal {
-      animation: reveal linear both;
+      animation: reveal cubic-bezier(0.22, 0.8, 0.24, 1) both;
       animation-timeline: view();
-      animation-range: entry 0% entry 35%;
+      animation-range: entry 0% cover 28%;
     }
   }
 
@@ -240,7 +240,8 @@ body {
 @keyframes reveal {
   from {
     opacity: 0;
-    transform: translateY(24px) scale(0.98);
+    transform: translateY(48px) scale(0.97);
+    filter: blur(6px);
   }
 }
 @keyframes fade-in {

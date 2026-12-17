@@ -69,7 +69,7 @@ export default async function HomePage() {
       {/* Compétences */}
       {site.skills && site.skills.length > 0 && (
         <section aria-labelledby="competences-titre" className="pt-16 pb-20 sm:pt-20 sm:pb-28">
-          <h2 id="competences-titre" className="display mb-8 text-3xl sm:text-4xl">
+          <h2 id="competences-titre" className="reveal display mb-8 text-3xl sm:text-4xl">
             Compétences
           </h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -93,7 +93,7 @@ export default async function HomePage() {
 
       {/* Projets mis en avant */}
       <section aria-labelledby="projets-titre" className="pb-20 sm:pb-28">
-        <div className="mb-8 flex items-end justify-between gap-4">
+        <div className="reveal mb-8 flex items-end justify-between gap-4">
           <h2 id="projets-titre" className="display text-3xl sm:text-4xl">
             Projets
           </h2>
@@ -104,13 +104,15 @@ export default async function HomePage() {
             Voir tous les projets
           </Link>
         </div>
-        <ProjectCarousel projects={carouselProjects} />
+        <div className="reveal">
+          <ProjectCarousel projects={carouselProjects} />
+        </div>
       </section>
 
       {/* Aperçu du parcours */}
       {experiences.length > 0 && (
         <section aria-labelledby="parcours-titre">
-          <div className="mb-8 flex items-end justify-between gap-4">
+          <div className="reveal mb-8 flex items-end justify-between gap-4">
             <h2 id="parcours-titre" className="display text-3xl sm:text-4xl">
               Parcours
             </h2>
@@ -121,7 +123,7 @@ export default async function HomePage() {
               Tout le parcours
             </Link>
           </div>
-          <GlowPanel>
+          <GlowPanel className="reveal">
             <div className="glass-card rounded-[28px] p-6 sm:p-8">
               <Timeline items={experiences.slice(0, 3)} />
             </div>
@@ -132,7 +134,9 @@ export default async function HomePage() {
       {/* CV */}
       {site.resume && (
         <section id="cv" aria-label="Mon CV" className="scroll-mt-28 pt-20 sm:pt-28">
-          <ResumeCard site={site} />
+          <div className="reveal">
+            <ResumeCard site={site} />
+          </div>
         </section>
       )}
     </>

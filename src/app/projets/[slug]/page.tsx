@@ -92,7 +92,7 @@ export default async function ProjectPage({ params }: PageProps<"/projets/[slug]
         )}
       </header>
 
-      <div className="my-10">
+      <div className="reveal my-10">
         {project.gallery.length > 0 ? (
           <div className="glass-card rounded-[28px] p-2">
             <ProjectGallery images={project.gallery} title={project.title} ratio={project.galleryRatio} />
@@ -105,13 +105,13 @@ export default async function ProjectPage({ params }: PageProps<"/projets/[slug]
       </div>
 
       {project.body && (
-        <div className="glass-card rounded-[28px] p-6 sm:p-10">
+        <div className="reveal glass-card rounded-[28px] p-6 sm:p-10">
           <Markdown source={project.body} />
         </div>
       )}
 
       {(previous || next) && (
-        <nav aria-label="Autres projets" className="mt-10 grid gap-4 sm:grid-cols-2">
+        <nav aria-label="Autres projets" className="reveal mt-10 grid gap-4 sm:grid-cols-2">
           {previous ? (
             <Link href={`/projets/${previous.slug}`} className="glass glass-press group rounded-3xl p-5">
               <span className="flex items-center gap-1.5 text-xs text-muted">
