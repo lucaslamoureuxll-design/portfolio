@@ -3,7 +3,7 @@
   "1": "layout.tsx",
   "2": "collections",
   "3": "content.ts",
-  "4": "getSiteUrl",
+  "4": "layout.tsx",
   "5": "app/page.tsx",
   "6": "icons.tsx",
   "7": "scroll-stacking-cards.tsx",
@@ -12,8 +12,8 @@
   "10": "config.yml",
   "11": "components.json",
   "12": "Portfolio — Next.js · TypeScript · Tailwind CSS · Decap CMS",
-  "13": "spotlight-card.tsx",
-  "14": "boutique-ecommerce-electronique.mdx",
+  "13": "auth/route.ts",
+  "14": "boutique-ecommerce-shopify.mdx",
   "15": "site-boucherie.mdx",
   "16": "affiches-prevention-routiere.mdx",
   "17": "couloir-beach-way.mdx",
@@ -23,5 +23,6 @@
   "21": "2025-bac-technologique.md",
   "22": "2025-but-mmi-1.md",
   "23": "2026-but-mmi-2.md",
-  "24": "callback/route.ts"
+  "24": "callback/route.ts",
+  "25": "refonte-verson.mdx"
 }

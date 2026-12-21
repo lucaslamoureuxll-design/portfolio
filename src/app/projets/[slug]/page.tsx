@@ -55,7 +55,7 @@ export default async function ProjectPage({ params }: PageProps<"/projets/[slug]
           {formatMonth(project.date)}
           {project.body && ` · ${readingTime(project.body)} min de lecture`}
         </p>
-        <h1 className="display mt-3 text-3xl text-balance sm:text-5xl">{project.title}</h1>
+        <h1 className="display mt-3 text-3xl text-balance sm:text-5xl">{project.title.replace(/(\p{L})-(\p{L})/gu, "$1\u2011$2")}</h1>
         <p className="mt-4 text-lg text-muted text-pretty">{project.summary}</p>
 
         <ul className="mt-6 flex flex-wrap gap-1.5" aria-label="Technologies">
