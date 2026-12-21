@@ -14,7 +14,7 @@ import { getExperiences, getProjects, getSiteSettings } from "@/lib/content";
 // Titre complet : le modèle du layout ne s'applique pas à la page de même niveau.
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSiteSettings();
-  return { title: { absolute: site.seo.title }, alternates: { canonical: "/" } };
+  return { title: { absolute: site.seo.title }, alternates: { canonical: "/", types: { "text/plain": "/llms.txt" } } };
 }
 
 export default async function HomePage() {
@@ -48,7 +48,7 @@ export default async function HomePage() {
           word="Projet"
           verticalTag="Web"
           bracketed="S"
-          headingLabel={`${site.name}, ${site.role}, portfolio`}
+          headingLabel={`${site.name}, étudiant en BUT MMI développement web à l'IUT de Saint-Lô, portfolio`}
           seekingLabel="Stage*"
           seeking="Me contacter"
           notes={(site.availabilityPeriods ?? []).map((period, i) =>

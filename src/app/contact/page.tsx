@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { JsonLd, breadcrumb } from "@/components/json-ld";
 import { pageMetadata } from "@/lib/seo";
+import { getSiteUrl } from "@/lib/site-url";
 import { ContactForm } from "@/components/contact-form";
 import { Availability } from "@/components/availability";
 import { CopyEmailButton } from "@/components/copy-email-button";
@@ -19,8 +21,26 @@ export const metadata: Metadata = pageMetadata({
 export default async function ContactPage() {
   const site = await getSiteSettings();
 
+  const url = getSiteUrl();
   return (
     <div className="grid gap-12 md:grid-cols-[1fr_1.4fr]">
+      <JsonLd
+        data={{
+          "@graph": [
+            {
+              "@type": "ContactPage",
+              "@id": `${url}/contact#page`,
+              url: `${url}/contact`,
+              name: "Contacter Lucas Lamoureux",
+              description: "Formulaire et coordonnées pour contacter Lucas Lamoureux, étudiant en BUT MMI à la recherche d'un stage en développement web.",
+              inLanguage: "fr-FR",
+              isPartOf: { "@id": `${url}/#website` },
+              mainEntity: { "@id": `${url}/#person` },
+            },
+            breadcrumb("Contact", "/contact"),
+          ],
+        }}
+      />
       <div>
         <PageHeading eyebrow="Contact" title="Travaillons ensemble">
           Une question, une opportunité ou simplement envie d&apos;échanger ? Je réponds généralement sous 48 h.

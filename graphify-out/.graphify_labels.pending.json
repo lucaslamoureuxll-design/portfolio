@@ -1,10 +1,10 @@
 {
   "0": "package.json",
-  "1": "layout.tsx",
+  "1": "[slug]/page.tsx",
   "2": "collections",
   "3": "content.ts",
   "4": "layout.tsx",
-  "5": "app/page.tsx",
+  "5": "contact/page.tsx",
   "6": "icons.tsx",
   "7": "scroll-stacking-cards.tsx",
   "8": "mascot-portfolio-hero.tsx",
@@ -12,7 +12,7 @@
   "10": "config.yml",
   "11": "components.json",
   "12": "Portfolio — Next.js · TypeScript · Tailwind CSS · Decap CMS",
-  "13": "auth/route.ts",
+  "13": "next",
   "14": "boutique-ecommerce-shopify.mdx",
   "15": "site-boucherie.mdx",
   "16": "affiches-prevention-routiere.mdx",
@@ -23,6 +23,5 @@
   "21": "2025-bac-technologique.md",
   "22": "2025-but-mmi-1.md",
   "23": "2026-but-mmi-2.md",
-  "24": "callback/route.ts",
   "25": "refonte-verson.mdx"
 }

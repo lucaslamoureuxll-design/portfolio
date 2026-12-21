@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { JsonLd, breadcrumb } from "@/components/json-ld";
 import { pageMetadata } from "@/lib/seo";
+import { getSiteUrl } from "@/lib/site-url";
 import { PageHeading } from "@/components/section-heading";
 import { ProjectDeck, type DeckProject } from "@/components/ui/scroll-stacking-cards";
 import { getProjects } from "@/lib/content";
@@ -31,8 +33,36 @@ export default async function ProjectsPage() {
     fit: !p.cover && isPortrait(p.galleryRatio) ? "contain" : "cover",
   }));
 
+  const url = getSiteUrl();
   return (
     <>
+      <JsonLd
+        data={{
+          "@graph": [
+            {
+              "@type": "CollectionPage",
+              "@id": `${url}/projets#page`,
+              url: `${url}/projets`,
+              name: "Projets de Lucas Lamoureux",
+              description: "Sélection de projets web et design réalisés par Lucas Lamoureux, étudiant en BUT MMI.",
+              inLanguage: "fr-FR",
+              isPartOf: { "@id": `${url}/#website` },
+              about: { "@id": `${url}/#person` },
+              mainEntity: {
+                "@type": "ItemList",
+                numberOfItems: projects.length,
+                itemListElement: projects.map((p, i) => ({
+                  "@type": "ListItem",
+                  position: i + 1,
+                  url: `${url}/projets/${p.slug}`,
+                  name: p.title,
+                })),
+              },
+            },
+            breadcrumb("Projets", "/projets"),
+          ],
+        }}
+      />
       <PageHeading eyebrow={`${projects.length} projets`} title="Ce que j'ai construit">
         Faites défiler pour feuilleter mes projets, puis cliquez sur une carte pour découvrir le projet en détail.
       </PageHeading>
