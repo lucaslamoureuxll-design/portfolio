@@ -240,8 +240,8 @@ const CSS = `
 .mph-char svg{display:block;width:100%;height:100%;overflow:visible;}
 .mph-fringe{transform-box:fill-box;transform-origin:50% 0;}
 .mph-happy .mph-fringe{animation:mph-bounce .8s cubic-bezier(.3,1.6,.5,1);}
-.mph-bubble{position:absolute;left:-4%;top:6%;max-width:46%;background:#fff;color:#111;border:.16cqw solid var(--mph-ink);border-radius:1.4em 1.4em 1.4em .2em;padding:.8em 1.1em;font-size:1.3cqw;font-weight:800;line-height:1.2;text-align:left;box-shadow:.35cqw .35cqw 0 var(--mph-accent);transform-origin:0 100%;transform:scale(0) rotate(-8deg);opacity:0;transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .2s;pointer-events:none;}
-.mph-bubble[data-on="true"]{transform:scale(1) rotate(-4deg);opacity:1;}
+.mph-bubble{position:absolute;right:-4%;top:6%;max-width:46%;background:#fff;color:#111;border:.16cqw solid var(--mph-ink);border-radius:1.4em 1.4em .2em 1.4em;padding:.8em 1.1em;font-size:1.3cqw;font-weight:800;line-height:1.2;text-align:left;box-shadow:-.35cqw .35cqw 0 var(--mph-accent);transform-origin:100% 100%;transform:scale(0) rotate(8deg);opacity:0;transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .2s;pointer-events:none;}
+.mph-bubble[data-on="true"]{transform:scale(1) rotate(4deg);opacity:1;}
 
 @keyframes mph-draw{from{stroke-dashoffset:1;}to{stroke-dashoffset:0;}}
 @keyframes mph-float{0%,100%{transform:translateY(0) rotate(8deg);}50%{transform:translateY(-6%) rotate(2deg);}}
@@ -263,7 +263,7 @@ const CSS = `
 .mph-rule-l{left:3%;top:22cqw;height:12cqw;}
 .mph-rule-r{left:95%;top:auto;bottom:40cqw;height:12cqw;}
 .mph-char{left:18%;width:64%;bottom:1.5%;}
-.mph-bubble{font-size:3cqw;left:-8%;top:2%;max-width:52%;}
+.mph-bubble{font-size:3cqw;right:-8%;top:2%;max-width:52%;}
 }
 
 @media (prefers-reduced-motion: reduce){

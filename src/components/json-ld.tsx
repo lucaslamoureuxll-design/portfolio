@@ -23,8 +23,43 @@ export function PersonJsonLd({ site }: { site: SiteSettings }) {
     email: site.email ? `mailto:${site.email}` : undefined,
     image: site.avatar ? new URL(site.avatar, url).toString() : undefined,
     sameAs: Object.values(site.socials).filter(Boolean),
-    knowsAbout: site.skills?.flatMap((group) => group.items),
-    address: site.location ? { "@type": "PostalAddress", addressCountry: site.location } : undefined,
+    knowsAbout: [
+      "Développement web",
+      "Développement front-end",
+      "Développement back-end",
+      "Intégration web",
+      "UI / UX design",
+      "Référencement naturel (SEO)",
+      ...(site.skills?.flatMap((group) => group.items) ?? []),
+    ],
+    knowsLanguage: [{ "@type": "Language", name: "Français", alternateName: "fr" }],
+    nationality: { "@type": "Country", name: "France" },
+    homeLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressRegion: "Normandie", addressCountry: "FR" } },
+    address: { "@type": "PostalAddress", addressRegion: "Normandie", addressCountry: "FR" },
+    affiliation: { "@id": `${url}/#iut` },
+    alumniOf: { "@id": `${url}/#iut` },
+    hasOccupation: {
+      "@type": "Occupation",
+      name: "Développeur web (étudiant)",
+      occupationLocation: { "@type": "Country", name: "France" },
+      skills: "HTML, CSS, JavaScript, PHP, SQL, Shopify, WordPress, Figma, UI / UX design, SEO",
+    },
+    seeks: {
+      "@type": "Demand",
+      name: "Stage en développement web",
+      description: `Stage en développement web à partir du 26 avril 2027 : ${(site.availabilityPeriods ?? []).join(" ou ")}.`,
+      availabilityStarts: "2027-04-26",
+      availabilityEnds: "2027-07-02",
+      areaServed: { "@type": "Country", name: "France" },
+    },
+  };
+
+  const school = {
+    "@type": "EducationalOrganization",
+    "@id": `${url}/#iut`,
+    name: "IUT de Saint-Lô",
+    description: "Institut universitaire de technologie, BUT Métiers du Multimédia et de l'Internet (MMI).",
+    address: { "@type": "PostalAddress", addressLocality: "Saint-Lô", addressRegion: "Normandie", addressCountry: "FR" },
   };
 
   const jsonLd = {
@@ -49,6 +84,7 @@ export function PersonJsonLd({ site }: { site: SiteSettings }) {
         isPartOf: { "@id": `${url}/#website` },
         mainEntity: person,
       },
+      school,
     ],
   };
 
@@ -104,4 +140,26 @@ export function ProjectJsonLd({
       dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
     />
   );
+}
+
+/** Bloc JSON-LD générique (fil d'Ariane, listes, pages de contact…). */
+export function JsonLd({ data }: { data: Record<string, unknown> }) {
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", ...data }).replace(/</g, "\\u003c") }}
+    />
+  );
+}
+
+/** Fil d'Ariane Accueil › Page. */
+export function breadcrumb(name: string, path: string) {
+  const url = getSiteUrl();
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Accueil", item: url },
+      { "@type": "ListItem", position: 2, name, item: `${url}${path}` },
+    ],
+  };
 }

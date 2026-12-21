@@ -6,7 +6,7 @@ export function ProjectCover({ title, cover, priority = false }: { title: string
     return (
       <Image
         src={cover}
-        alt=""
+        alt={`Aperçu du projet ${title}`}
         fill
         priority={priority}
         sizes="(min-width: 1024px) 480px, (min-width: 640px) 50vw, 100vw"

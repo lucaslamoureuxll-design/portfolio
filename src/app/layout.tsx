@@ -45,7 +45,10 @@ export async function generateMetadata(): Promise<Metadata> {
     applicationName: `Portfolio de ${site.name}`,
     authors: [{ name: site.name, url: getSiteUrl() }],
     creator: site.name,
-    alternates: { canonical: "/" },
+    publisher: site.name,
+    category: "portfolio",
+    formatDetection: { telephone: false, email: false, address: false },
+    alternates: { canonical: "/", types: { "text/plain": "/llms.txt" } },
     // Seul le site de production est indexé (pas les prévisualisations Vercel).
     robots: isProduction() ? { index: true, follow: true } : { index: false, follow: false },
     verification: (() => {

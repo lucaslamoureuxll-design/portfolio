@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { JsonLd, breadcrumb } from "@/components/json-ld";
 import { pageMetadata } from "@/lib/seo";
+import { getSiteUrl } from "@/lib/site-url";
 import { GlowPanel } from "@/components/glow-panel";
 import { ResumeCard } from "@/components/resume-card";
 import { PageHeading } from "@/components/section-heading";
@@ -17,8 +19,35 @@ export const metadata: Metadata = pageMetadata({
 export default async function ExperiencePage() {
   const [site, experiences] = await Promise.all([getSiteSettings(), getExperiences()]);
 
+  const url = getSiteUrl();
   return (
     <>
+      <JsonLd
+        data={{
+          "@graph": [
+            {
+              "@type": "ProfilePage",
+              "@id": `${url}/parcours#page`,
+              url: `${url}/parcours`,
+              name: "Parcours de Lucas Lamoureux",
+              description: "Formation et parcours de Lucas Lamoureux : BUT MMI à l'IUT de Saint-Lô, baccalauréat technologique STI2D, brevet.",
+              inLanguage: "fr-FR",
+              isPartOf: { "@id": `${url}/#website` },
+              mainEntity: { "@id": `${url}/#person` },
+              hasPart: {
+                "@type": "ItemList",
+                itemListElement: experiences.map((e, i) => ({
+                  "@type": "ListItem",
+                  position: i + 1,
+                  name: [e.role, e.organization].filter(Boolean).join(" · "),
+                  description: `${e.start}${e.end && e.end !== e.start ? ` - ${e.end}` : ""}`,
+                })),
+              },
+            },
+            breadcrumb("Parcours", "/parcours"),
+          ],
+        }}
+      />
       <PageHeading eyebrow="Parcours" title="Expériences & formation">
         Les étapes clés de mon parcours.
       </PageHeading>

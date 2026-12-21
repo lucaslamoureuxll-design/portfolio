@@ -128,7 +128,7 @@ function Card({
           {p.image ? (
             <Image
               src={p.image}
-              alt=""
+              alt={`Aperçu du projet ${p.name}`}
               fill
               priority={i < 2}
               sizes="(min-width: 1280px) 1280px, 100vw"
