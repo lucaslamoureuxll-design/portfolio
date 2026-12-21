@@ -16,6 +16,15 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/cv/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }];
   },
+  async redirects() {
+    return [
+      {
+        source: "/projets/boutique-ecommerce-electronique",
+        destination: "/projets/boutique-ecommerce-shopify",
+        permanent: true,
+      },
+    ];
+  },
   async rewrites() {
     return [{ source: "/admin", destination: "/admin/index.html" }];
   },

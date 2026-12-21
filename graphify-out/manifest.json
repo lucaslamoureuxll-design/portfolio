@@ -18,9 +18,9 @@
     "semantic_hash": ""
   },
   "next.config.ts": {
-    "mtime": 1797447886.7559686,
-    "seen": 1797454966.989025,
-    "ast_hash": "f4c248f5257ca64df00e8a0af5ee0fd0",
+    "mtime": 1797869688.8354115,
+    "seen": 1797869757.7413778,
+    "ast_hash": "f8015d82d6bb65eee2a4e88e15e649d0",
     "semantic_hash": ""
   },
   "package.json": {
@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "public/admin/config.yml": {
-    "mtime": 1797447886.7575388,
-    "seen": 1797454966.9890275,
-    "ast_hash": "3d7fb4fc3967d942600fee3147342950",
+    "mtime": 1797869629.6683679,
+    "seen": 1797869757.7413812,
+    "ast_hash": "9f669dc26df445bad75f1f77dc71aa6b",
     "semantic_hash": ""
   },
   "src/app/api/auth/route.ts": {
@@ -54,15 +54,15 @@
     "semantic_hash": ""
   },
   "src/app/globals.css": {
-    "mtime": 1797453949.4348586,
-    "seen": 1797454966.9890332,
-    "ast_hash": "8963ebda6eceb25943662a85819a6677",
+    "mtime": 1797869629.6741388,
+    "seen": 1797869757.7413874,
+    "ast_hash": "5a36276ac3f60e0c513cf2edbb9a8396",
     "semantic_hash": ""
   },
   "src/app/layout.tsx": {
-    "mtime": 1797455901.3228455,
-    "seen": 1797455974.140962,
-    "ast_hash": "b5997f280b6eb6be9ecf55eaafb8d712",
+    "mtime": 1797869629.6741388,
+    "seen": 1797869757.7413886,
+    "ast_hash": "4cf59ac331ce7dfb133d15b986cd9c11",
     "semantic_hash": ""
   },
   "src/app/not-found.tsx": {
@@ -78,9 +78,9 @@
     "semantic_hash": ""
   },
   "src/app/page.tsx": {
-    "mtime": 1797456474.1779506,
-    "seen": 1797456549.2774248,
-    "ast_hash": "85fa369e41d0327e3e25cc2aed957c57",
+    "mtime": 1797869629.6741388,
+    "seen": 1797869757.7413936,
+    "ast_hash": "6c8175492b0e7452698751db7124dff1",
     "semantic_hash": ""
   },
   "src/app/parcours/page.tsx": {
@@ -96,15 +96,15 @@
     "semantic_hash": ""
   },
   "src/app/projets/[slug]/page.tsx": {
-    "mtime": 1797456474.1792705,
-    "seen": 1797456549.2774284,
-    "ast_hash": "9422c66f10b24129217c47b8795242e8",
+    "mtime": 1797869724.7135077,
+    "seen": 1797869757.7413967,
+    "ast_hash": "92705bdb880fbdc7d5e6ca0fc827acb4",
     "semantic_hash": ""
   },
   "src/app/projets/page.tsx": {
-    "mtime": 1797455951.671253,
-    "seen": 1797455974.1409714,
-    "ast_hash": "c6b4131fbe6345c25facf942d69c8044",
+    "mtime": 1797869629.6741388,
+    "seen": 1797869757.741398,
+    "ast_hash": "73f0913657ef68d21d74ddf7715d6805",
     "semantic_hash": ""
   },
   "src/app/robots.ts": {
@@ -144,9 +144,9 @@
     "semantic_hash": ""
   },
   "src/components/footer.tsx": {
-    "mtime": 1797450654.8532016,
-    "seen": 1797454966.9890494,
-    "ast_hash": "ece6030a9ded33fc0b09decad6565507",
+    "mtime": 1797869629.6741388,
+    "seen": 1797869757.7414052,
+    "ast_hash": "d21d6c69ed4229fa7b6ed2a1746b4b93",
     "semantic_hash": ""
   },
   "src/components/glass-pointer.tsx": {
@@ -156,9 +156,9 @@
     "semantic_hash": ""
   },
   "src/components/glow-panel.tsx": {
-    "mtime": 1797450654.8533723,
-    "seen": 1797454966.989051,
-    "ast_hash": "1310e41726f8922c6b2852c3c1ba4d57",
+    "mtime": 1797869629.6741388,
+    "seen": 1797869757.7414074,
+    "ast_hash": "038aa2d5da7196b154b4217451f3d4a3",
     "semantic_hash": ""
   },
   "src/components/header.tsx": {
@@ -180,15 +180,15 @@
     "semantic_hash": ""
   },
   "src/components/markdown.tsx": {
-    "mtime": 1797447886.7661479,
-    "seen": 1797454966.9890547,
-    "ast_hash": "987fd6b10b26c02b2ff755cd6988027e",
+    "mtime": 1797869629.6741388,
+    "seen": 1797869757.741412,
+    "ast_hash": "b7af9232e1f0cfa41819b20e4132081a",
     "semantic_hash": ""
   },
   "src/components/project-carousel.tsx": {
-    "mtime": 1797456474.1784348,
-    "seen": 1797456549.2774444,
-    "ast_hash": "03c1ae2ac2b3ee3fe5b0742e43477ab2",
+    "mtime": 1797869629.6741388,
+    "seen": 1797869757.741413,
+    "ast_hash": "506d4c07d18712b831c8817c8cddda9d",
     "semantic_hash": ""
   },
   "src/components/project-cover.tsx": {
@@ -240,9 +240,9 @@
     "semantic_hash": ""
   },
   "src/components/timeline.tsx": {
-    "mtime": 1797447886.7661479,
-    "seen": 1797454966.9890625,
-    "ast_hash": "6af421a9fdd76c2672cab276be3c62fb",
+    "mtime": 1797869629.6741388,
+    "seen": 1797869757.7414234,
+    "ast_hash": "4f7fd3cefcc6f056d487e2262e0f0a04",
     "semantic_hash": ""
   },
   "src/components/ui/mascot-portfolio-hero.tsx": {
@@ -252,9 +252,9 @@
     "semantic_hash": ""
   },
   "src/components/ui/scroll-stacking-cards.tsx": {
-    "mtime": 1797548048.783424,
-    "seen": 1797548107.148136,
-    "ast_hash": "afd5339ca603b78d3093fa5f7299680d",
+    "mtime": 1797869629.6741388,
+    "seen": 1797869757.741426,
+    "ast_hash": "4da067620031ff734c3a736b9a4a29fd",
     "semantic_hash": ""
   },
   "src/components/ui/spotlight-card.tsx": {
@@ -264,9 +264,9 @@
     "semantic_hash": ""
   },
   "src/lib/content.ts": {
-    "mtime": 1797447886.7661479,
-    "seen": 1797454966.9890685,
-    "ast_hash": "2b0f3f9766b212b7a6b12a793ee98f70",
+    "mtime": 1797869629.6741388,
+    "seen": 1797869757.741428,
+    "ast_hash": "e50819947b102a7566acf921861335c1",
     "semantic_hash": ""
   },
   "src/lib/format.ts": {
@@ -342,27 +342,21 @@
     "semantic_hash": ""
   },
   "content/projects/affiches-prevention-routiere.mdx": {
-    "mtime": 1797447886.7558973,
-    "seen": 1797454966.9890797,
-    "ast_hash": "f87482aca1818fb7f999e40bca67beae",
-    "semantic_hash": ""
-  },
-  "content/projects/boutique-ecommerce-electronique.mdx": {
-    "mtime": 1797447886.7559686,
-    "seen": 1797454966.9890807,
-    "ast_hash": "7766078a8f5122228ec03e2427188035",
+    "mtime": 1797869629.6683679,
+    "seen": 1797869757.7414417,
+    "ast_hash": "49b3ed69adc5975a1e5243995b17d4d0",
     "semantic_hash": ""
   },
   "content/projects/couloir-beach-way.mdx": {
-    "mtime": 1797456474.1812677,
-    "seen": 1797456549.277473,
-    "ast_hash": "d44840f6aefa9f1831af04f549224dc6",
+    "mtime": 1797869629.6683679,
+    "seen": 1797869757.7414436,
+    "ast_hash": "7713c4e1bf1a7d35b075e1eb524f8698",
     "semantic_hash": ""
   },
   "content/projects/site-boucherie.mdx": {
-    "mtime": 1797447886.7559686,
-    "seen": 1797454966.989082,
-    "ast_hash": "13a47933d90d668f6099b50d6b5da0e2",
+    "mtime": 1797869629.6683679,
+    "seen": 1797869757.7414458,
+    "ast_hash": "4548c5a2ad824b1aad5b29bc5cef50ba",
     "semantic_hash": ""
   },
   "public/admin/index.html": {
@@ -381,12 +375,6 @@
     "mtime": 1797447886.758882,
     "seen": 1797454966.9890854,
     "ast_hash": "dd137466505d80f570fe0379648689a0",
-    "semantic_hash": ""
-  },
-  "public/images/projets/boutique-ecommerce-electronique/accueil-boutique.png": {
-    "mtime": 1797447886.758882,
-    "seen": 1797454966.9890862,
-    "ast_hash": "fad4678902cdbdad1c93414dc7e389be",
     "semantic_hash": ""
   },
   "public/images/projets/couloir-beach-way/01-beach-way.webp": {
@@ -477,6 +465,66 @@
     "mtime": 1797458154.870215,
     "seen": 1797548107.1481583,
     "ast_hash": "ce0100b609a87b6eb80fca1ad6796bbc",
+    "semantic_hash": ""
+  },
+  "src/components/reveal-observer.tsx": {
+    "mtime": 1797869629.6741388,
+    "seen": 1797869757.741417,
+    "ast_hash": "3a50ad9b3a67ce18815d106c2af95c0d",
+    "semantic_hash": ""
+  },
+  "content/projects/boutique-ecommerce-shopify.mdx": {
+    "mtime": 1797869688.835139,
+    "seen": 1797869757.7414424,
+    "ast_hash": "d7ba520f86954836255d0a9640961229",
+    "semantic_hash": ""
+  },
+  "content/projects/refonte-verson.mdx": {
+    "mtime": 1797869629.6683679,
+    "seen": 1797869757.7414446,
+    "ast_hash": "30d2a8933de8bc8d3b00bda948e7f0ae",
+    "semantic_hash": ""
+  },
+  "public/images/projets/affiches-prevention-routiere/couverture-carte.jpg": {
+    "mtime": 1797869629.6699271,
+    "seen": 1797869757.7414527,
+    "ast_hash": "7b050e39346acbb4f6c2310268aa2fe6",
+    "semantic_hash": ""
+  },
+  "public/images/projets/boutique-ecommerce-shopify/accueil-boutique-v2.png": {
+    "mtime": 1797869667.757428,
+    "seen": 1797869757.741454,
+    "ast_hash": "daeffe4f9f4e13b58faa7e5762f11ccd",
+    "semantic_hash": ""
+  },
+  "public/images/projets/boutique-ecommerce-shopify/couverture-carte-v2.jpg": {
+    "mtime": 1797869677.5654285,
+    "seen": 1797869757.7414548,
+    "ast_hash": "806bfe673a72a93241193de16dd4eb3b",
+    "semantic_hash": ""
+  },
+  "public/images/projets/couloir-beach-way/couverture-carte.jpg": {
+    "mtime": 1797869629.671212,
+    "seen": 1797869757.741457,
+    "ast_hash": "c585f1556be7fe41365612e52a30ae7a",
+    "semantic_hash": ""
+  },
+  "public/images/projets/refonte-verson/01-accueil-site.jpg": {
+    "mtime": 1797869629.671212,
+    "seen": 1797869757.7414577,
+    "ast_hash": "7cceac4f5ea1809690d00e26abc54894",
+    "semantic_hash": ""
+  },
+  "public/images/projets/refonte-verson/couverture-carte.jpg": {
+    "mtime": 1797869629.6720989,
+    "seen": 1797869757.7414596,
+    "ast_hash": "09b79134e1af4ce920456c9367df4f30",
+    "semantic_hash": ""
+  },
+  "public/images/projets/site-boucherie/couverture-carte.jpg": {
+    "mtime": 1797869629.6741388,
+    "seen": 1797869757.7414665,
+    "ast_hash": "e32a951456c90886f574b7a196618a39",
     "semantic_hash": ""
   },
   "package-lock.json": {
