@@ -762,7 +762,6 @@ export default function MascotPortfolioHero({
                   )}
                 </g>
 
-                <circle cx="206" cy="418" r="4.5" fill="#6b3f2a" opacity="0.85" />
                 <circle cx="404" cy="466" r="3.5" fill="#6b3f2a" opacity="0.8" />
                 <circle cx="352" cy="540" r="3" fill="#6b3f2a" opacity="0.7" />
 

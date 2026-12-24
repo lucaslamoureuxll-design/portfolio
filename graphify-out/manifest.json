@@ -246,9 +246,9 @@
     "semantic_hash": ""
   },
   "src/components/ui/mascot-portfolio-hero.tsx": {
-    "mtime": 1797870087.0566542,
-    "seen": 1797870232.4276004,
-    "ast_hash": "31c12e15b9da768bec13eca83e59d653",
+    "mtime": 1798117610.403752,
+    "seen": 1798117663.686705,
+    "ast_hash": "b0ac9b5b81a60ece8c46b6ca9aff8cf0",
     "semantic_hash": ""
   },
   "src/components/ui/scroll-stacking-cards.tsx": {
@@ -543,6 +543,54 @@
     "mtime": 1797870172.9584622,
     "seen": 1797870232.4276059,
     "ast_hash": "fd0fdc0a1e888509d761cddcd858c7fa",
+    "semantic_hash": ""
+  },
+  "content/projects/lagoma.mdx": {
+    "mtime": 1798115147.0303466,
+    "seen": 1798117663.6867263,
+    "ast_hash": "08bd1a3c47450733c440cde9a448a4be",
+    "semantic_hash": ""
+  },
+  "public/images/projets/lagoma/01-accueil.jpg": {
+    "mtime": 1798115147.0303466,
+    "seen": 1798117663.6867409,
+    "ast_hash": "5d2167a2d385279e97a31c7f0995f478",
+    "semantic_hash": ""
+  },
+  "public/images/projets/lagoma/02-fond-marin.jpg": {
+    "mtime": 1798115147.0344708,
+    "seen": 1798117663.686742,
+    "ast_hash": "95df0c230d5fd643ab4ad25644285fb9",
+    "semantic_hash": ""
+  },
+  "public/images/projets/lagoma/03-construire.jpg": {
+    "mtime": 1798115147.0358603,
+    "seen": 1798117663.686743,
+    "ast_hash": "54d6a090baf39c1eb6f1f616af284159",
+    "semantic_hash": ""
+  },
+  "public/images/projets/lagoma/04-meubler.jpg": {
+    "mtime": 1798115147.0360894,
+    "seen": 1798117663.6867437,
+    "ast_hash": "7dcf8777f2a234b8cdd519c023041a46",
+    "semantic_hash": ""
+  },
+  "public/images/projets/lagoma/05-decorer.jpg": {
+    "mtime": 1798115147.0370023,
+    "seen": 1798117663.686745,
+    "ast_hash": "61adc39c3860dad4b98e2694f620b02b",
+    "semantic_hash": ""
+  },
+  "public/images/projets/lagoma/06-visiter.jpg": {
+    "mtime": 1798115147.0383468,
+    "seen": 1798117663.6867456,
+    "ast_hash": "db0ecd6b70b9f9b8547f4984a32c3291",
+    "semantic_hash": ""
+  },
+  "public/images/projets/lagoma/couverture-carte.jpg": {
+    "mtime": 1798115147.0386863,
+    "seen": 1798117663.6867464,
+    "ast_hash": "95b4765cc09778b34adb7826a8dee07a",
     "semantic_hash": ""
   },
   "package-lock.json": {
